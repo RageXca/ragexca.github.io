@@ -110,6 +110,47 @@
   border-bottom: 1px solid var(--border);
 }
 
+/* ---- Collapsible <details> (details shortcode) ---- */
+details {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin: 16px 0;
+  transition: border-color .2s;
+}
+details[open], details:hover { border-color: var(--border-h); }
+details summary {
+  cursor: pointer;
+  user-select: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-head);
+  font-size: .95rem;
+  font-weight: 700;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: var(--cyan);
+  padding: 14px 18px;
+  list-style: none;
+  transition: color .2s;
+}
+details summary::-webkit-details-marker { display: none; }
+details summary::before {
+  content: '▸';
+  color: var(--pink);
+  font-size: .9rem;
+  transition: transform .2s;
+}
+details[open] summary::before { transform: rotate(90deg); }
+details summary:hover { color: var(--text); }
+.details-body {
+  padding: 2px 18px 14px;
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+.details-body p:first-child { margin-top: 8px; }
+
 /* ---- 404 ---- */
 .not-found {
   text-align: center;

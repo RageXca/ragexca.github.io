@@ -1,0 +1,10 @@
+{{- /* Collapsible <details> block — drop-in replacement for the Poison
+       shortcode of the same name and interface:
+         {{< details summary="Title" >}}markdown body{{< /details >}}
+       Optional: open="true" renders the block expanded. */}}
+{{- $summary := .Get "summary" }}
+{{- $open := eq (.Get "open" | default "") "true" }}
+<details{{ if $open }} open{{ end }}>
+  <summary>{{ $summary | default "Details" | safeHTML }}</summary>
+  <div class="details-body">{{ .Inner | markdownify }}</div>
+</details>
