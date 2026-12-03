@@ -1,0 +1,132 @@
+/* ============================================================
+   Gemma theme — Hugo additions
+   Everything the static styles.css didn't need but a real
+   content-driven site does. Uses the same tokens.
+   ============================================================ */
+
+/* ---- Back link (single post) ---- */
+.back-link {
+  font-family: var(--font-mono);
+  font-size: .75rem;
+  color: var(--text-muted);
+  letter-spacing: .06em;
+  transition: color .2s;
+}
+.back-link:hover { color: var(--cyan); }
+
+/* ---- Category badge color variants (color-keyed, generic) ---- */
+.cat-cyan   { background: var(--cyan-dim);      color: var(--cyan);   border: 1px solid rgba(0,240,255,.4); }
+.cat-purple { background: var(--purple-dim);    color: var(--purple); border: 1px solid rgba(139,92,246,.4); }
+.cat-pink   { background: var(--pink-dim);      color: var(--pink);   border: 1px solid rgba(244,63,142,.4); }
+.cat-yellow { background: rgba(253,224,71,.12); color: var(--yellow); border: 1px solid rgba(253,224,71,.4); }
+
+/* ---- Pagination ---- */
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 44px;
+}
+.page-btn {
+  font-family: var(--font-mono);
+  font-size: .75rem;
+  letter-spacing: .06em;
+  color: var(--text-muted);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 8px 14px;
+  transition: all .2s;
+}
+.page-btn:hover { color: var(--cyan); border-color: var(--border-h); }
+.page-btn.active {
+  color: #000;
+  background: linear-gradient(135deg, var(--cyan), var(--purple));
+  border-color: transparent;
+}
+.page-btn.disabled { opacity: .35; pointer-events: none; }
+
+/* ---- Rich markdown inside post content ---- */
+.post-content h3 {
+  font-family: var(--font-head);
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--text);
+  margin: 32px 0 12px;
+}
+.post-content h4 {
+  font-family: var(--font-head);
+  font-size: .95rem;
+  font-weight: 600;
+  letter-spacing: .04em;
+  color: var(--text);
+  margin: 28px 0 10px;
+}
+.post-content ul, .post-content ol {
+  margin: 0 0 18px 22px;
+  color: var(--text-muted);
+  line-height: 1.75;
+}
+.post-content ul { list-style: disc; }
+.post-content ol { list-style: decimal; }
+.post-content li { margin-bottom: 8px; }
+.post-content li::marker { color: var(--cyan); }
+.post-content a {
+  color: var(--cyan);
+  border-bottom: 1px solid rgba(0,240,255,.3);
+  transition: opacity .2s;
+}
+.post-content a:hover { opacity: .75; }
+.post-content img {
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  margin: 20px 0;
+}
+.post-content hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 32px 0;
+}
+.post-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+  font-size: .9rem;
+}
+.post-content th {
+  font-family: var(--font-head);
+  font-size: .75rem;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--cyan);
+  text-align: left;
+}
+.post-content th, .post-content td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* ---- 404 ---- */
+.not-found {
+  text-align: center;
+  padding: 110px 24px 150px;
+}
+.error-code {
+  font-family: var(--font-head);
+  font-size: clamp(4rem, 12vw, 8rem);
+  font-weight: 900;
+  letter-spacing: .06em;
+  background: linear-gradient(135deg, var(--cyan), var(--purple), var(--pink));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 12px;
+}
+.error-sub {
+  color: var(--text-muted);
+  margin-bottom: 32px;
+}

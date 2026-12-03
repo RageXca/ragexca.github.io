@@ -1,0 +1,49 @@
+{{ define "main" }}
+{{- $borders := dict "cyan" "rgba(0,240,255,.25)" "purple" "rgba(139,92,246,.25)" "pink" "rgba(244,63,142,.25)" "yellow" "rgba(253,224,71,.2)" }}
+{{- $iconCycle := slice "◈" "◉" "◇" "◎" "⬡" }}
+{{- $colorCycle := slice "cyan" "purple" "pink" "yellow" }}
+
+<div class="page-header">
+  <div class="container">
+    <h1 class="page-title"><span class="gradient-text">{{ .Title }}</span></h1>
+    {{- with .Params.listSub | default .Description }}
+    <p class="page-sub">{{ . }}</p>
+    {{- end }}
+  </div>
+</div>
+
+<div class="container">
+  <div class="categories-layout">
+    <div class="categories-full">
+      {{- /* 1. Params-ordered categories first (config icons/colors/descs) */}}
+      {{- $seen := slice }}
+      {{- range site.Params.categories }}
+      {{- $term := partial "term-page.html" (dict "name" .name) }}
+      {{- if $term }}
+        {{- $seen = $seen | append (lower .name) }}
+        {{- $color := .color | default "cyan" }}
+        <a href="{{ $term.RelPermalink }}" class="cat-full-card" style="{{ printf "border-color:%s" (index $borders $color) | safeCSS }};">
+          <div class="cat-full-icon" style="color:var(--{{ $color }});">{{ .icon | default "◈" }}</div>
+          <div class="cat-full-name" style="color:var(--{{ $color }});">{{ .name }}</div>
+          {{- with .desc }}
+          <p class="cat-full-desc">{{ . }}</p>
+          {{- end }}
+          <div class="cat-full-count">{{ len $term.Pages }} {{ if eq (len $term.Pages) 1 }}article{{ else }}articles{{ end }}</div>
+        </a>
+      {{- end }}
+      {{- end }}
+
+      {{- /* 2. Any taxonomy terms not configured in params */}}
+      {{- range $i, $term := .Pages }}
+      {{- if not (in $seen (lower $term.Title)) }}
+      <a href="{{ $term.RelPermalink }}" class="cat-full-card" style="{{ printf "border-color:%s" (index $borders (index $colorCycle (mod $i 4))) | safeCSS }};">
+        <div class="cat-full-icon" style="color:var(--{{ index $colorCycle (mod $i 4) }});">{{ index $iconCycle (mod $i 5) }}</div>
+        <div class="cat-full-name" style="color:var(--{{ index $colorCycle (mod $i 4) }});">{{ $term.Title }}</div>
+        <div class="cat-full-count">{{ len $term.Pages }} {{ if eq (len $term.Pages) 1 }}article{{ else }}articles{{ end }}</div>
+      </a>
+      {{- end }}
+      {{- end }}
+    </div>
+  </div>
+</div>
+{{ end }}

@@ -1,0 +1,18 @@
+{{- with site.Params.newsletter }}
+{{- if .on }}
+<section class="section section-newsletter">
+  <div class="container">
+    <div class="newsletter-box">
+      <div class="newsletter-text">
+        <h2 class="newsletter-title">{{ .title }} <span class="gradient-text">{{ .accent }}</span></h2>
+        <p class="newsletter-sub">{{ .sub }}</p>
+      </div>
+      <form class="newsletter-form" onsubmit="return false;">
+        <input type="email" placeholder="{{ .placeholder | default "your@email.com" }}" class="nl-input" />
+        <button type="submit" class="btn btn-primary">{{ .button | default "Subscribe" }}</button>
+      </form>
+    </div>
+  </div>
+</section>
+{{- end }}
+{{- end }}

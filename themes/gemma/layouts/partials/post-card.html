@@ -1,0 +1,28 @@
+{{- /* Post card. Input: dict "p" (page), "variant" (large|small|horiz),
+       "showExcerpt" bool, "showAuthor" bool. */}}
+{{- $p := .p }}
+{{- $variant := .variant | default "horiz" }}
+{{- $art := 1 }}{{ with $p.Params.art }}{{ $art = . }}{{ end }}
+{{- $catName := "" }}{{ with $p.Params.categories }}{{ $catName = index . 0 }}{{ end }}
+<article class="card card-{{ $variant }}">
+  <div class="card-img-wrap">
+    <div class="card-img card-img-{{ $art }}"></div>
+    {{- with $catName }}
+    {{- $meta := partial "category-meta.html" (dict "name" .) }}
+    <span class="card-cat cat-{{ $meta.color }}">{{ . }}</span>
+    {{- end }}
+  </div>
+  <div class="card-body">
+    <div class="card-meta">
+      {{- if .showAuthor }}
+      <span class="card-author">by {{ $p.Params.author | default site.Params.authorName }}</span>
+      {{- end }}
+      <span class="card-date">{{ $p.Date.Format "January 2, 2006" }}</span>
+    </div>
+    <h3 class="card-title"><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h3>
+    {{- if .showExcerpt }}
+    <p class="card-excerpt"{{ if eq $variant "horiz" }} style="font-size:.9rem;"{{ end }}>{{ $p.Summary | plainify | truncate 200 }}</p>
+    {{- end }}
+    <a href="{{ $p.RelPermalink }}" class="card-link">{{ if eq $variant "horiz" }}Read →{{ else }}Read more →{{ end }}</a>
+  </div>
+</article>

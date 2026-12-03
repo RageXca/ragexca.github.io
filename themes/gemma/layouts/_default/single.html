@@ -1,0 +1,58 @@
+{{ define "main" }}
+<div class="post-hero">
+  <div class="container">
+    {{- with site.GetPage "/posts" }}
+    <div style="margin-bottom:20px;">
+      <a href="{{ .RelPermalink }}" class="back-link">← Back to Blog</a>
+    </div>
+    {{- end }}
+    {{- with .Params.categories }}
+    <div class="hero-eyebrow" style="margin-bottom:16px;">
+      {{- range . }}
+      {{- $meta := partial "category-meta.html" (dict "name" .) }}
+      <span class="tag tag-{{ $meta.color }}">{{ . }}</span>
+      {{- end }}
+    </div>
+    {{- end }}
+    <h1 class="post-title">{{ .Title }}</h1>
+    <div class="post-meta" style="margin-top:24px;">
+      <span class="post-meta-item">by {{ .Params.author | default site.Params.authorName }}</span>
+      <span class="post-meta-item" style="color:var(--text-dim);">|</span>
+      <span class="post-meta-item">{{ .Date.Format "January 2, 2006" }}</span>
+      <span class="post-meta-item" style="color:var(--text-dim);">|</span>
+      <span class="post-meta-item">{{ .ReadingTime }} min read</span>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="post-layout">
+    <article>
+      {{- with .Params.bannerImage }}
+      <img class="post-img-banner" src="{{ . | relURL }}" alt="{{ .Title }}" />
+      {{- else }}
+      <div class="post-img-banner">
+        <div class="post-img-banner-glyph">{{ .Params.glyph | default "◈ 脳 ◉" }}</div>
+      </div>
+      {{- end }}
+
+      <div class="post-content">
+        {{ .Content }}
+      </div>
+
+      {{- with .Params.tags }}
+      <div style="margin-top:40px;padding-top:28px;border-top:1px solid var(--border);">
+        <div style="font-family:var(--font-mono);font-size:.7rem;color:var(--text-muted);margin-bottom:12px;letter-spacing:.08em;">TAGS</div>
+        <div class="tag-cloud">
+          {{- range $i, $t := . }}
+          <a href="{{ (site.GetPage (printf "/tags/%s" (. | urlize))).RelPermalink }}" class="tag tag-{{ index (slice "cyan" "purple" "pink") (mod $i 3) }}">{{ . }}</a>
+          {{- end }}
+        </div>
+      </div>
+      {{- end }}
+    </article>
+
+    {{- partial "sidebar/post.html" . }}
+  </div>
+</div>
+{{ end }}

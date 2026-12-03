@@ -1,0 +1,5 @@
+{{- /* Resolves a category name (e.g. "Anime & Manga") to its taxonomy term
+       page via the taxonomy map — immune to urlize quirks like
+       "anime--manga". Input: dict "name". Returns the term page or nil. */}}
+{{- $entry := index site.Taxonomies.categories (lower (printf "%v" .name)) }}
+{{- with $entry }}{{ return .Page }}{{ else }}{{ return nil }}{{ end }}

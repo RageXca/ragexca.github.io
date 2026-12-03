@@ -1,0 +1,7 @@
+{{ define "main" }}
+<div class="not-found">
+  <div class="error-code">404</div>
+  <p class="error-sub">{{ site.Params.notFoundText | default "Signal lost — this page drifted out of the grid." }}</p>
+  <a href="{{ site.Home.RelPermalink }}" class="btn btn-primary">Return to Base</a>
+</div>
+{{ end }}

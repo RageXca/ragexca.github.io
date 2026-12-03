@@ -1,0 +1,69 @@
+<aside class="sidebar">
+  {{- /* Related posts: same primary category, else most recent */}}
+  {{- $related := slice }}
+  {{- with .Params.categories }}
+    {{- $term := partial "term-page.html" (dict "name" (index . 0)) }}
+    {{- with $term }}
+      {{- $related = first 3 (where .Pages "Permalink" "!=" $.Permalink) }}
+    {{- end }}
+  {{- end }}
+  {{- if lt (len $related) 3 }}
+    {{- range first 3 site.RegularPages }}
+      {{- if and (ne .Permalink $.Permalink) (lt (len $related) 3) }}
+        {{- $related = $related | append . }}
+      {{- end }}
+    {{- end }}
+  {{- end }}
+  {{- with $related }}
+  <div class="sidebar-widget">
+    <div class="widget-title">Related Posts</div>
+    <div class="recent-list">
+      {{- range . }}
+      <div class="recent-item">
+        <div class="recent-item-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></div>
+        <div class="recent-item-date">{{ .Date.Format "January 2" }}</div>
+      </div>
+      {{- end }}
+    </div>
+  </div>
+  {{- end }}
+
+  <div class="sidebar-widget">
+    <div class="widget-title">{{ site.Params.specWidgetTitle | default "About This Article" }}</div>
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <div class="spec-row">
+        <span class="spec-key">Author</span>
+        <span class="spec-val">{{ .Params.author | default site.Params.authorName }}</span>
+      </div>
+      <div class="spec-row">
+        <span class="spec-key">Read time</span>
+        <span class="spec-val">{{ .ReadingTime }} min</span>
+      </div>
+      {{- with site.Params.modelVersion }}
+      <div class="spec-row">
+        <span class="spec-key">Model ver.</span>
+        <span class="spec-val">{{ . }}</span>
+      </div>
+      {{- end }}
+      {{- range .Params.specs }}
+      <div class="spec-row">
+        <span class="spec-key">{{ .key }}</span>
+        <span class="spec-val">{{ .val }}</span>
+      </div>
+      {{- end }}
+    </div>
+  </div>
+
+  {{- with site.Params.newsletter }}
+  {{- if .on }}
+  <div class="sidebar-widget">
+    <div class="widget-title">Newsletter</div>
+    <p style="color:var(--text-muted);font-size:.85rem;margin-bottom:14px;line-height:1.6;">{{ .sub }}</p>
+    <form onsubmit="return false;" style="display:flex;flex-direction:column;gap:10px;">
+      <input type="email" placeholder="{{ .placeholder | default "your@email.com" }}" class="nl-input" style="width:100%;" />
+      <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">{{ .button | default "Subscribe" }}</button>
+    </form>
+  </div>
+  {{- end }}
+  {{- end }}
+</aside>

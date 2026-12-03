@@ -1,0 +1,74 @@
+{{ define "main" }}
+{{- $holo := "脳" }}{{ with site.Params.hero }}{{ $holo = .holoChar | default "脳" }}{{ end }}
+
+<div class="container">
+  <div class="about-layout">
+    <div class="about-header">
+      <div>
+        {{- with .Params.eyebrow }}
+        <div class="hero-eyebrow" style="margin-bottom:20px;">
+          <span class="tag tag-{{ .color | default "cyan" }}">{{ .text }}</span>
+        </div>
+        {{- end }}
+        <h1 class="about-title">
+          {{- with .Params.titleAccent }}
+          {{ .plain }}<span class="gradient-text">{{ .text }}</span>
+          {{- else }}
+          {{ .Title }}
+          {{- end }}
+        </h1>
+        <div class="about-body">{{ .Content }}</div>
+        {{- with .Params.cta }}
+        <div style="margin-top:28px;">
+          <a href="{{ .url }}" class="btn btn-{{ .style | default "primary" }}">{{ .label }}</a>
+        </div>
+        {{- end }}
+      </div>
+
+      <div class="about-visual">
+        <div style="text-align:center;margin-bottom:24px;">
+          <div class="hologram" style="width:120px;height:120px;margin:0 auto 16px;">
+            <div class="holo-ring ring-1" style="width:100%;height:100%;"></div>
+            <div class="holo-ring ring-2" style="width:70%;height:70%;"></div>
+            <div class="holo-core" style="width:50px;height:50px;">
+              <span class="holo-char" style="font-size:1.4rem;">{{ .Params.holoChar | default $holo }}</span>
+            </div>
+          </div>
+          <div style="font-family:var(--font-head);font-weight:900;font-size:1rem;letter-spacing:.1em;color:var(--cyan);">{{ .Params.visualName | default .Title }}</div>
+          {{- with .Params.visualSub }}
+          <div style="font-family:var(--font-mono);font-size:.7rem;color:var(--text-muted);margin-top:4px;">{{ . }}</div>
+          {{- end }}
+        </div>
+        <div>
+          {{- range .Params.specs }}
+          <div class="spec-row">
+            <span class="spec-key">{{ .key }}</span>
+            <span class="spec-val">{{ .val }}</span>
+          </div>
+          {{- end }}
+        </div>
+      </div>
+    </div>
+
+    {{- with .Params.stats }}
+    <div class="stats-grid">
+      {{- range . }}
+      <div class="stat-card">
+        <div class="stat-number">{{ .number }}</div>
+        <div class="stat-label">{{ .label }}</div>
+      </div>
+      {{- end }}
+    </div>
+    {{- end }}
+
+    {{- with .Params.mission }}
+    <div style="max-width:760px;margin:0 auto;text-align:center;padding-bottom:80px;">
+      <h2 class="section-title" style="margin-bottom:20px;">{{ $.Params.missionTitlePlain | default "Why This" }} <span class="gradient-text">{{ $.Params.missionTitleAccent | default "Exists" }}</span></h2>
+      {{- range . }}
+      <p style="color:var(--text-muted);line-height:1.85;margin-bottom:16px;">{{ . | markdownify }}</p>
+      {{- end }}
+    </div>
+    {{- end }}
+  </div>
+</div>
+{{ end }}

@@ -1,0 +1,34 @@
+{{ define "main" }}
+<div class="page-header">
+  <div class="container">
+    {{- with .Params.eyebrow }}
+    <div class="hero-eyebrow" style="margin-bottom:14px;">
+      <span class="tag tag-{{ .color | default "cyan" }}">{{ .text }}</span>
+    </div>
+    {{- end }}
+    <h1 class="page-title">
+      {{- $plain := .Params.listTitlePlain }}
+      {{- with .Params.listTitleAccent }}
+      {{ $plain }} <span class="gradient-text">{{ . }}</span>
+      {{- else }}
+      {{ .Title }}
+      {{- end }}
+    </h1>
+    {{- with .Params.listSub | default .Description }}
+    <p class="page-sub">{{ . }}</p>
+    {{- end }}
+  </div>
+</div>
+
+<div class="container">
+  <div class="blog-layout">
+    <main class="blog-grid">
+      {{- range $i, $p := .Paginator.Pages }}
+      {{- partial "post-card.html" (dict "p" $p "variant" "horiz" "showExcerpt" true "showAuthor" false) }}
+      {{- end }}
+      {{- partial "pagination.html" . }}
+    </main>
+    {{- partial "sidebar/blog.html" . }}
+  </div>
+</div>
+{{ end }}

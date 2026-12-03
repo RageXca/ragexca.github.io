@@ -1,0 +1,8 @@
+{{- with site.Params.tickerItems }}
+<div class="ticker-wrap">
+  <div class="ticker-track">
+    {{- range . }}<span>{{ . }}</span><span class="ticker-sep">///</span>{{ end }}
+    {{- range . }}<span>{{ . }}</span><span class="ticker-sep">///</span>{{ end }}
+  </div>
+</div>
+{{- end }}

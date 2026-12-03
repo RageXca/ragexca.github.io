@@ -1,0 +1,30 @@
+<footer class="footer">
+  <div class="container">
+    {{- with site.Params.footer }}
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="logo-text">{{ site.Params.logoText }}<span class="logo-accent">{{ site.Params.logoAccent }}</span></span>
+        {{- with .tagline }}
+        <p class="footer-tagline">{{ . }}</p>
+        {{- end }}
+      </div>
+      {{- range .columns }}
+      <div class="footer-links">
+        <h4>{{ .title }}</h4>
+        <ul>
+          {{- range .links }}
+          <li><a href="{{ .url }}">{{ .label }}</a></li>
+          {{- end }}
+        </ul>
+      </div>
+      {{- end }}
+    </div>
+    <div class="footer-bottom">
+      <span>{{ .copyright }}</span>
+      {{- with .buildLabel }}
+      <span class="footer-code">{{ . }}</span>
+      {{- end }}
+    </div>
+    {{- end }}
+  </div>
+</footer>

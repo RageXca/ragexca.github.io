@@ -1,0 +1,33 @@
+<aside class="sidebar">
+  {{- $tags := site.Taxonomies.tags.Alphabetical }}
+  {{- with $tags }}
+  <div class="sidebar-widget">
+    <div class="widget-title">Filter by Tag</div>
+    <div class="tag-cloud">
+      {{- range $i, $t := first 10 . }}
+      <a href="{{ $t.Page.RelPermalink }}" class="tag tag-{{ index (slice "cyan" "purple" "pink") (mod $i 3) }}">{{ $t.Page.Title }}</a>
+      {{- end }}
+    </div>
+  </div>
+  {{- end }}
+
+  <div class="sidebar-widget">
+    <div class="widget-title">{{ site.Params.sidebar.recentTitle | default "Popular" }}</div>
+    <div class="recent-list">
+      {{- range first 4 site.RegularPages }}
+      <div class="recent-item">
+        <div class="recent-item-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></div>
+        <div class="recent-item-date">{{ .Date.Format "January 2" }} · {{ .ReadingTime }} min read</div>
+      </div>
+      {{- end }}
+    </div>
+  </div>
+
+  {{- with site.Params.sidebarAbout }}
+  <div class="sidebar-widget">
+    <div class="widget-title">{{ .title | default "About" }}</div>
+    <p style="color:var(--text-muted);font-size:.88rem;line-height:1.7;margin-bottom:14px;">{{ .text }}</p>
+    <a href="{{ .link }}" class="btn btn-ghost" style="font-size:.7rem;padding:8px 18px;">{{ .linkLabel | default "Learn more →" }}</a>
+  </div>
+  {{- end }}
+</aside>

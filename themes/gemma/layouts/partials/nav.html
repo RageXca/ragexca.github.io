@@ -1,0 +1,22 @@
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="{{ site.Home.RelPermalink }}" class="logo">
+      <span class="logo-icon">{{ site.Params.logoIcon | default "◈" }}</span>
+      <span class="logo-text">{{ site.Params.logoText }}<span class="logo-accent">{{ site.Params.logoAccent }}</span></span>
+    </a>
+    <ul class="nav-links">
+      {{- $page := . }}
+      {{- range site.Menus.main }}
+      <li><a href="{{ .URL }}" class="nav-link{{ if $page.IsMenuCurrent "main" . }} active{{ end }}">{{ .Name }}</a></li>
+      {{- end }}
+    </ul>
+    {{- with site.Params.navBadge }}
+    {{- if .on }}
+    <div class="nav-badge">
+      <span class="pulse"></span>
+      <span class="badge-text">{{ .text }}</span>
+    </div>
+    {{- end }}
+    {{- end }}
+  </div>
+</nav>

@@ -1,0 +1,10 @@
+{{- /* Looks up a category's theme metadata from params.categories.
+       Input: dict "name" (string). Returns dict icon, color, desc. */}}
+{{- $name := lower (printf "%v" .name) }}
+{{- $meta := dict "icon" "◈" "color" "cyan" "desc" "" }}
+{{- range site.Params.categories }}
+  {{- if eq (lower .name) $name }}
+    {{- $meta = dict "icon" (.icon | default "◈") "color" (.color | default "cyan") "desc" (.desc | default "") }}
+  {{- end }}
+{{- end }}
+{{- return $meta }}
