@@ -5,3 +5,5 @@ tags: [github,dns,updates,life]
 ---
 
 # Year 2026 work in progress
+
+Been a new father claimed most of my freetime
