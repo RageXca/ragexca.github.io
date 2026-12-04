@@ -1,18 +1,14 @@
 <nav class="nav">
   <div class="nav-inner">
     <a href="{{ site.Home.RelPermalink }}" class="logo">
-      {{- $avatar := site.Params.avatar }}
-      {{- with site.Params.remote_avatar }}{{ $avatar = . }}{{ end }}
+      {{- $avatar := partial "avatar.html" . }}
       {{- if $avatar }}
       <img class="nav-avatar" src="{{ if not (hasPrefix $avatar "http") }}{{ $avatar | relURL }}{{ else }}{{ $avatar }}{{ end }}" alt="avatar" />
       {{- else }}
       <span class="logo-icon">{{ site.Params.logoIcon | default "◈" }}</span>
       {{- end }}
-      {{- with site.Params.logoText }}
-      <span class="logo-text">{{ . }}<span class="logo-accent">{{ site.Params.logoAccent }}</span></span>
-      {{- else }}
-      <span class="logo-text">{{ site.Title }}</span>
-      {{- end }}
+      {{- $brand := partial "brand.html" . }}
+      <span class="logo-text">{{ $brand.text }}{{ with $brand.accent }}<span class="logo-accent">{{ . }}</span>{{ end }}</span>
     </a>
 
     <ul class="nav-links">

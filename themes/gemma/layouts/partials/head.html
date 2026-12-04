@@ -1,6 +1,8 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} — {{ site.Title }}{{ end }}</title>
+{{- $brand := partial "brand.html" . }}
+{{- $siteTitle := site.Title }}{{ if not $siteTitle }}{{ $siteTitle = $brand.text }}{{ end }}
+<title>{{ if .IsHome }}{{ $siteTitle }}{{ else }}{{ .Title }} — {{ $siteTitle }}{{ end }}</title>
 {{- with .Description | default site.Params.description }}
 <meta name="description" content="{{ . }}" />
 {{- end }}

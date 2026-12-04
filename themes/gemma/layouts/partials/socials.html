@@ -1,10 +1,23 @@
 {{- /* Social icon links in the nav. Config:
-       [[params.socials]]
-         icon = "github"   # github | x | youtube | rss | mail | <other→link icon>
-         name = "GitHub"   # tooltip / aria-label
-         url  = "https://..."
-       Plus params.rss_icon = true for a global RSS link. */}}
+      [[params.socials]]
+        icon = "github"   # github | x | youtube | rss | mail | <other→link icon>
+        name = "GitHub"   # tooltip / aria-label
+        url  = "https://..."
+      Plus params.rss_icon = true for a global RSS link.
+      Poison compat: when params.socials is unset, icons are derived from
+      github_url / twitter_url (or x_url) / youtube_url / email_url. */}}
 {{- $socials := site.Params.socials }}
+{{- if not $socials }}
+  {{- $auto := slice }}
+  {{- with site.Params.github_url }}{{ $auto = $auto | append (dict "icon" "github" "name" "GitHub" "url" .) }}{{ end }}
+  {{- with site.Params.twitter_url }}{{ $auto = $auto | append (dict "icon" "x" "name" "X / Twitter" "url" .) }}{{ end }}
+  {{- with site.Params.x_url }}{{ $auto = $auto | append (dict "icon" "x" "name" "X / Twitter" "url" .) }}{{ end }}
+  {{- with site.Params.youtube_url }}{{ $auto = $auto | append (dict "icon" "youtube" "name" "YouTube" "url" .) }}{{ end }}
+  {{- with site.Params.email_url }}{{ $auto = $auto | append (dict "icon" "mail" "name" "Email" "url" .) }}{{ end }}
+  {{- with site.Params.mastodon_url }}{{ $auto = $auto | append (dict "icon" "link" "name" "Mastodon" "url" .) }}{{ end }}
+  {{- with site.Params.linkedin_url }}{{ $auto = $auto | append (dict "icon" "link" "name" "LinkedIn" "url" .) }}{{ end }}
+  {{- $socials = $auto }}
+{{- end }}
 {{- if or $socials site.Params.rss_icon }}
 <div class="nav-socials">
   {{- range $socials }}

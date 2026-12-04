@@ -1,0 +1,13 @@
+{{- /* Resolves the site brand for display. Input: page (unused, pass .).
+       Priority: params.logoText (+logoAccent two-tone) → params.brand
+       (Poison compat) → site.Title. Returns dict {text, accent}. */}}
+{{- $text := "" }}
+{{- $accent := "" }}
+{{- with site.Params.logoText }}
+  {{- $text = . }}
+  {{- with site.Params.logoAccent }}{{ $accent = . }}{{ end }}
+{{- else }}
+  {{- $text = site.Title }}
+  {{- if not $text }}{{ $text = site.Params.brand | default "" }}{{ end }}
+{{- end }}
+{{- return dict "text" $text "accent" $accent }}

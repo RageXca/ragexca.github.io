@@ -1,0 +1,22 @@
+{{- /* Resolves the nav avatar URL, honoring Poison-era params.
+       Priority: avatar → remote_avatar → remote_brand_image →
+       brand_image (only if the file exists in static/) → derived from
+       github_url (github.com → profile avatar). Returns "" if none.
+       Input: page (unused, pass .). */}}
+{{- $avatar := "" }}
+{{- with site.Params.avatar }}{{ $avatar = . }}{{ end }}
+{{- with site.Params.remote_avatar }}{{ $avatar = . }}{{ end }}
+{{- with site.Params.remote_brand_image }}{{ $avatar = . }}{{ end }}
+{{- with site.Params.brand_image }}
+  {{- if not (hasPrefix . "http") }}
+    {{- if fileExists (printf "static/%s" (strings.TrimPrefix "/" .)) }}{{ $avatar = . }}{{ end }}
+  {{- else }}
+    {{- $avatar = . }}
+  {{- end }}
+{{- end }}
+{{- if not $avatar }}
+  {{- with site.Params.github_url }}
+    {{- if strings.Contains . "github.com" }}{{ $avatar = printf "%s.png" (strings.TrimSuffix "/" .) }}{{ end }}
+  {{- end }}
+{{- end }}
+{{- return $avatar }}

@@ -1,9 +1,10 @@
 <footer class="footer">
   <div class="container">
+    {{- $brand := partial "brand.html" . }}
     {{- with site.Params.footer }}
     <div class="footer-inner">
       <div class="footer-brand">
-        <span class="logo-text">{{ site.Params.logoText }}<span class="logo-accent">{{ site.Params.logoAccent }}</span></span>
+        <span class="logo-text">{{ $brand.text }}{{ with $brand.accent }}<span class="logo-accent">{{ . }}</span>{{ end }}</span>
         {{- with .tagline }}
         <p class="footer-tagline">{{ . }}</p>
         {{- end }}
