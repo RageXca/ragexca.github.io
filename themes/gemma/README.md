@@ -42,7 +42,7 @@ Everything site-specific lives in `[params]`:
 | `categories` | Ordered list of `{ name, icon, color, desc }` — drives the home strip, the terms page, and all badge colors. Counts are computed from content |
 | `sidebar.recentTitle`, `sidebarAbout` | Blog sidebar widgets |
 | `newsletter` | `{ on, title, accent, sub, placeholder, button }` |
-| `footer` | `tagline`, `columns[]`, `copyright`, `buildLabel` |
+| `footer` | `tagline`, `columns[]`, `copyright`, `buildLabel` — unset, the footer auto-builds a Navigate column from your menus + `© year site.Title` |
 | `authorName`, `modelVersion` | Post byline + "Model ver." spec row |
 | `googleFontsURL` | Override the default Google Fonts (Orbitron/Rajdhani/JetBrains Mono/Inter) |
 | `fonts` | Set to `"local"` to self-host the vendored latin woff2 fonts (no external requests) |
@@ -50,6 +50,13 @@ Everything site-specific lives in `[params]`:
 | `search` | Client-side fuzzy search (magnifier in nav, Ctrl+K). Requires `[outputs] home = ["HTML", "JSON"]` |
 | `themeToggle` | Dark/light toggle in the nav; choice persists in `localStorage("gemma-theme")`. Light palette lives in `assets/css/light.css` |
 | `tocTitle` | Rename the "On This Page" TOC widget |
+| `lightbox` | Content-image zoom overlay (pure CSS, no JS) — default on; `lightbox = false` disables |
+| `readProgress` | Neon reading-progress bar at the top of posts — default on |
+| `breadcrumbs` | `Home / Section / Page` trail on posts and wiki pages — default on |
+| `copyCode` | COPY button on fenced code blocks — default on |
+| `backTop` | Floating back-to-top button after ~1.5 screens of scroll — default on |
+| `og_image` | Fallback share image when a post has no cover |
+| `twitter` | X handle → `twitter:site` meta (e.g. `twitter = "ragexca"`) |
 | `comments` | `{ provider = "disqus" \| "giscus" \| "utterances", ... }` — off by default; disqus reads root `disqusShortname`, giscus/utterances take `[params.comments.giscus]` repo/repoId/etc. |
 | `notFoundText` | 404 message |
 
@@ -85,6 +92,8 @@ Post frontmatter keys (see `archetypes/posts.md`):
 - `glyph` — single-post banner glyph (default `◈ 脳 ◉`)
 - `author` — per-post byline override
 - `specs` — extra `About This Article` sidebar rows (`{ key, val }`)
+- `series` — `"Docker"` or `["Docker"]`; posts in a series get a numbered
+  series box at the end (publish order, current post highlighted)
 
 The About page uses `layout = 'about'` with frontmatter for the spec table,
 stats grid, hologram label, and a centered `mission[]` paragraph list —

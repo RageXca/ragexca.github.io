@@ -12,6 +12,11 @@
 
   {{- partial "footer.html" . }}
 
+  {{- if ne (site.Params.backTop) false }}
+  <a href="#" class="back-top" id="back-top" aria-label="Back to top">◈</a>
+  <script>(function(){var b=document.getElementById('back-top');if(!b)return;function u(){b.classList.toggle('show',(window.scrollY||document.documentElement.scrollTop)>900);}window.addEventListener('scroll',u,{passive:true});u();})();</script>
+  {{- end }}
+
   {{- if site.Params.search }}
   <div id="search-overlay" class="search-overlay" role="dialog" aria-modal="true" aria-label="Search" data-index="{{ "index.json" | relURL }}">
     <div class="search-panel">

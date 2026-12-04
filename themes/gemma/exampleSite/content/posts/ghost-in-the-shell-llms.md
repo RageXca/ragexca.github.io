@@ -4,6 +4,7 @@ date = 2025-05-16T09:00:00-05:00
 description = "Re-reading Masamune Shirow's masterwork through the lens of 2025 AI research."
 categories = ['Anime & Manga']
 tags = ['Anime', 'LLMs', 'Philosophy']
+series = ['AI Field Notes']
 art = 3
 glyph = '◇ ♡'
 author = 'NEURALWAVE-9'

@@ -1,15 +1,22 @@
 <footer class="footer">
   <div class="container">
     {{- $brand := partial "brand.html" . }}
-    {{- with site.Params.footer }}
+    {{- $footer := site.Params.footer }}
     <div class="footer-inner">
       <div class="footer-brand">
         <span class="logo-text">{{ $brand.text }}{{ with $brand.accent }}<span class="logo-accent">{{ . }}</span>{{ end }}</span>
-        {{- with .tagline }}
+        {{- if $footer }}
+        {{- with $footer.tagline }}
         <p class="footer-tagline">{{ . }}</p>
         {{- end }}
+        {{- else }}
+        {{- with site.Params.description }}
+        <p class="footer-tagline">{{ . }}</p>
+        {{- end }}
+        {{- end }}
       </div>
-      {{- range .columns }}
+      {{- if $footer }}
+      {{- range $footer.columns }}
       <div class="footer-links">
         <h4>{{ .title }}</h4>
         <ul>
@@ -19,13 +26,26 @@
         </ul>
       </div>
       {{- end }}
+      {{- else }}
+      {{- with site.Menus.main }}
+      <div class="footer-links">
+        <h4>Navigate</h4>
+        <ul>
+          {{- range . }}
+          <li><a href="{{ .URL }}">{{ .Name }}</a></li>
+          {{- end }}
+        </ul>
+      </div>
+      {{- end }}
+      {{- end }}
     </div>
     <div class="footer-bottom">
-      <span>{{ .copyright }}</span>
+      <span>{{ if $footer }}{{ $footer.copyright }}{{ else }}© {{ now.Year }} {{ site.Title | default $brand.text }}{{ end }}</span>
+      {{- with $footer }}
       {{- with .buildLabel }}
       <span class="footer-code">{{ . }}</span>
       {{- end }}
+      {{- end }}
     </div>
-    {{- end }}
   </div>
 </footer>

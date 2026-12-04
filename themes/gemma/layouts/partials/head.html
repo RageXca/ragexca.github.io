@@ -6,6 +6,7 @@
 {{- with .Description | default site.Params.description }}
 <meta name="description" content="{{ . }}" />
 {{- end }}
+{{- partial "seo.html" . }}
 
 {{- /* Fonts: params.fonts = "local" self-hosts (no external requests);
        anything else uses Google Fonts (params.googleFontsURL overrides the URL). */}}
@@ -35,6 +36,9 @@
 {{- if site.Params.search }}
 <script src="{{ "js/fuse.min.js" | relURL }}" defer></script>
 <script src="{{ "js/search.js" | relURL }}" defer></script>
+{{- end }}
+{{- if ne (site.Params.copyCode) false }}
+<script src="{{ "js/copy.js" | relURL }}" defer></script>
 {{- end }}
 {{- if site.Params.themeToggle }}
 <script>try{if(localStorage.getItem('gemma-theme')==='light'){document.documentElement.setAttribute('data-theme','light');}}catch(e){}</script>

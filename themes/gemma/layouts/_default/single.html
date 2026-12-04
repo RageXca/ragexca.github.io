@@ -1,6 +1,13 @@
 {{ define "main" }}
+{{- if ne (site.Params.readProgress) false }}
+<div class="read-progress" id="read-progress"></div>
+<script>(function(){var b=document.getElementById('read-progress');if(!b)return;function u(){var h=document.documentElement,max=h.scrollHeight-h.clientHeight;if(max<=0)return;b.style.width=((h.scrollTop||document.body.scrollTop)/max*100)+'%';}window.addEventListener('scroll',u,{passive:true});window.addEventListener('resize',u);u();})();</script>
+{{- end }}
 <div class="post-hero">
   <div class="container">
+    {{- if ne (site.Params.breadcrumbs) false }}
+    {{- partial "breadcrumb.html" . }}
+    {{- end }}
     {{- with site.GetPage "/posts" }}
     <div style="margin-bottom:20px;">
       <a href="{{ .RelPermalink }}" class="back-link">← Back to Blog</a>
@@ -21,6 +28,10 @@
       <span class="post-meta-item">{{ .Date.Format "January 2, 2006" }}</span>
       <span class="post-meta-item" style="color:var(--text-dim);">|</span>
       <span class="post-meta-item">{{ .ReadingTime }} min read</span>
+      {{- if and .Lastmod (not .Lastmod.IsZero) (not (.Lastmod.Equal .Date)) }}
+      <span class="post-meta-item" style="color:var(--text-dim);">|</span>
+      <span class="post-meta-item post-updated">Updated {{ .Lastmod.Format "January 2, 2006" }}</span>
+      {{- end }}
     </div>
   </div>
 </div>
@@ -49,6 +60,54 @@
         <div class="tag-cloud">
           {{- range $i, $t := . }}
           <a href="{{ (site.GetPage (printf "/tags/%s" (. | urlize))).RelPermalink }}" class="tag tag-{{ index (slice "cyan" "purple" "pink") (mod $i 3) }}">{{ . }}</a>
+          {{- end }}
+        </div>
+      </div>
+      {{- end }}
+
+      {{- with .Params.series }}
+      {{- /* accepts `series: "Name"` (string) or `series: ["Name"]` (list) */}}
+      {{- $seriesName := "" }}
+      {{- if reflect.IsSlice . }}
+        {{- with index . 0 }}{{ $seriesName = printf "%v" . }}{{ end }}
+      {{- else }}
+        {{- $seriesName = printf "%v" . }}
+      {{- end }}
+      {{- with $seriesName }}
+      {{- $seriesTerm := site.GetPage (printf "/series/%s" (. | urlize)) }}
+      {{- with $seriesTerm }}
+      {{- $posts := .Pages.ByDate }}
+      <div class="series-box">
+        <div class="series-title">SERIES · {{ .Title | default $seriesName }}</div>
+        <ol class="series-list">
+          {{- range $posts }}
+          <li{{ if eq .Permalink $.Permalink }} class="series-current"{{ end }}>
+            <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+            {{- if eq .Permalink $.Permalink }}<span class="series-you">◂ you are here</span>{{ end }}
+          </li>
+          {{- end }}
+        </ol>
+      </div>
+      {{- end }}
+      {{- end }}
+      {{- end }}
+
+      {{- if or .Prev .Next }}
+      <div class="postnav-row">
+        <div class="postnav-side">
+          {{- with .Prev }}
+          <a href="{{ .RelPermalink }}" class="postnav">
+            <span class="postnav-label">← {{ if .Date.Before $.Date }}Previous{{ else }}Newer{{ end }}</span>
+            <span class="postnav-title">{{ .Title }}</span>
+          </a>
+          {{- end }}
+        </div>
+        <div class="postnav-side postnav-side-right">
+          {{- with .Next }}
+          <a href="{{ .RelPermalink }}" class="postnav">
+            <span class="postnav-label">{{ if .Date.After $.Date }}Next{{ else }}Older{{ end }} →</span>
+            <span class="postnav-title">{{ .Title }}</span>
+          </a>
           {{- end }}
         </div>
       </div>

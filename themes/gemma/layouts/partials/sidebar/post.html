@@ -1,18 +1,30 @@
 <aside class="sidebar">
   {{- partial "toc.html" . }}
 
-  {{- /* Related posts: same primary category, else most recent */}}
+  {{- /* Related posts: Hugo related content (tag/category overlap, see the
+         theme's [related] config), topped up with same-category, then recent */}}
   {{- $related := slice }}
+  {{- $seen := dict }}
+  {{- range first 3 (site.RegularPages.Related .) }}
+    {{- $related = $related | append . }}
+    {{- $seen = merge $seen (dict .Permalink true) }}
+  {{- end }}
   {{- with .Params.categories }}
     {{- $term := partial "term-page.html" (dict "name" (index . 0)) }}
     {{- with $term }}
-      {{- $related = first 3 (where .Pages "Permalink" "!=" $.Permalink) }}
+      {{- range first 3 (where .Pages "Permalink" "!=" $.Permalink) }}
+        {{- if and (ne .Permalink $.Permalink) (lt (len $related) 3) (not (isset $seen .Permalink)) }}
+          {{- $related = $related | append . }}
+          {{- $seen = merge $seen (dict .Permalink true) }}
+        {{- end }}
+      {{- end }}
     {{- end }}
   {{- end }}
   {{- if lt (len $related) 3 }}
     {{- range first 3 site.RegularPages }}
-      {{- if and (ne .Permalink $.Permalink) (lt (len $related) 3) }}
+      {{- if and (ne .Permalink $.Permalink) (lt (len $related) 3) (not (isset $seen .Permalink)) }}
         {{- $related = $related | append . }}
+        {{- $seen = merge $seen (dict .Permalink true) }}
       {{- end }}
     {{- end }}
   {{- end }}

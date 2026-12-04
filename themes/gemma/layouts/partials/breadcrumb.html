@@ -1,0 +1,20 @@
+{{- /* Breadcrumb trail: Home / top-level section / page. The top-level
+       section is resolved by walking up from the closest section, so
+       nested date folders don't clutter the trail. Section pages whose
+       title matches the section skip the duplicate crumb. */}}
+{{- $sec := .CurrentSection }}
+{{- if and $sec (not $sec.IsHome) }}
+{{- $top := $sec }}
+{{- range $sec.Ancestors }}
+  {{- if not .IsHome }}{{ $top = . }}{{ end }}
+{{- end }}
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <a href="{{ site.Home.RelPermalink }}">Home</a>
+  {{- if ne $top.Title site.Home.Title }}
+  <span class="breadcrumb-sep">/</span><a href="{{ $top.RelPermalink }}">{{ $top.Title }}</a>
+  {{- end }}
+  {{- if ne .Title $top.Title }}
+  <span class="breadcrumb-sep">/</span><span class="breadcrumb-current">{{ .Title }}</span>
+  {{- end }}
+</nav>
+{{- end }}

@@ -7,6 +7,11 @@ enableRobotsTXT = true
 [pagination]
   pagerSize = 6
 
+[taxonomies]
+  categories = 'categories'
+  series = 'series'
+  tags = 'tags'
+
 # JSON output for the client-side search (params.search)
 [outputs]
   home = ["HTML", "JSON"]

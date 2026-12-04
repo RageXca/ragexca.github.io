@@ -1,0 +1,22 @@
+{{- /* Markdown image render hook: wraps content images in a CSS-only
+       lightbox (:target, no JS). Disable with params.lightbox = false.
+       Page-bundle resources resolve locally; other paths pass through. */}}
+{{- $src := .Destination }}
+{{- if strings.HasPrefix .Destination "http" }}
+  {{- $src = .Destination }}
+{{- else }}
+  {{- with .Page.Resources.GetMatch .Destination }}
+    {{- $src = .RelPermalink }}
+  {{- else }}
+    {{- $src = .Destination | relURL }}
+  {{- end }}
+{{- end }}
+{{- if ne (site.Params.lightbox) false }}
+{{- $id := printf "lb-%s" (md5 .Destination) }}
+<a href="#{{ $id }}" class="lightbox-link"><img src="{{ $src | safeURL }}" alt="{{ .PlainText }}"{{ with .Title }} title="{{ . }}"{{ end }} loading="lazy" /></a>
+<a href="#_" class="lightbox" id="{{ $id }}" title="Click to close">
+  <img src="{{ $src | safeURL }}" alt="{{ .PlainText }}" />
+</a>
+{{- else }}
+<img src="{{ $src | safeURL }}" alt="{{ .PlainText }}"{{ with .Title }} title="{{ . }}"{{ end }} loading="lazy" />
+{{- end }}

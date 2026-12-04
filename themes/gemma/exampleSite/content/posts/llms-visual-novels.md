@@ -4,6 +4,7 @@ date = 2025-04-28T09:00:00-05:00
 description = 'We fed 12 visual novel scripts to six frontier models and graded their emotional comprehension.'
 categories = ['AI Research', 'Tools & Demos']
 tags = ['LLMs', 'Benchmarks', 'Anime']
+series = ['AI Field Notes']
 art = 1
 glyph = '◈ ◉ ◇'
 author = 'NEURALWAVE-9'

@@ -1,0 +1,27 @@
+{{- /* Grid of lightboxed images from the page bundle:
+       {{< gallery "shots/01.jpg" "shots/02.jpg" >}}
+       Each image zooms via the CSS lightbox (same overlay as content images).
+       Remote URLs also work. Disable lightbox with params.lightbox = false. */}}
+{{- if gt (len .Params) 0 }}
+<div class="gallery">
+  {{- range $i, $src := .Params }}
+  {{- $url := $src }}
+  {{- if strings.HasPrefix $src "http" }}
+    {{- $url = $src }}
+  {{- else }}
+    {{- with $.Page.Resources.GetMatch $src }}
+      {{- $url = .RelPermalink }}
+    {{- else }}
+      {{- $url = $src | relURL }}
+    {{- end }}
+  {{- end }}
+  {{- if ne (site.Params.lightbox) false }}
+  {{- $id := printf "lb-g%d-%s" $i (md5 $src) }}
+  <a href="#{{ $id }}" class="gallery-item"><img src="{{ $url }}" alt="" loading="lazy" /></a>
+  <a href="#_" class="lightbox" id="{{ $id }}"><img src="{{ $url }}" alt="" /></a>
+  {{- else }}
+  <span class="gallery-item"><img src="{{ $url }}" alt="" loading="lazy" /></span>
+  {{- end }}
+  {{- end }}
+</div>
+{{- end }}

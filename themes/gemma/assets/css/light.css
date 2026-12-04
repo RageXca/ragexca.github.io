@@ -42,9 +42,12 @@
   opacity: .25;
 }
 
-/* search overlay backdrop */
+/* search overlay + lightbox backdrops */
 [data-theme="light"] .search-overlay {
   background: rgba(235, 238, 248, .9);
+}
+[data-theme="light"] .lightbox {
+  background: rgba(235, 238, 248, .95);
 }
 
 /* sticky nav backdrop */

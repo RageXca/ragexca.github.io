@@ -1,0 +1,9 @@
+{{- /* Fenced code block: adds a copy button (see static/js/copy.js).
+       Disable with params.copyCode = false. */}}
+{{- $id := printf "code-%s" (printf "%d-%s" .Ordinal (md5 .Inner)) }}
+<div class="codeblock">
+  {{- if ne (site.Params.copyCode) false }}
+  <button type="button" class="copy-btn" data-code-id="{{ $id }}" aria-label="Copy code">COPY</button>
+  {{- end }}
+  <div class="codeblock-inner" id="{{ $id }}">{{ highlight .Inner .Type .Options }}</div>
+</div>
