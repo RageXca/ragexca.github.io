@@ -1,15 +1,50 @@
 <nav class="nav">
   <div class="nav-inner">
     <a href="{{ site.Home.RelPermalink }}" class="logo">
+      {{- $avatar := site.Params.avatar }}
+      {{- with site.Params.remote_avatar }}{{ $avatar = . }}{{ end }}
+      {{- if $avatar }}
+      <img class="nav-avatar" src="{{ if not (hasPrefix $avatar "http") }}{{ $avatar | relURL }}{{ else }}{{ $avatar }}{{ end }}" alt="avatar" />
+      {{- else }}
       <span class="logo-icon">{{ site.Params.logoIcon | default "◈" }}</span>
-      <span class="logo-text">{{ site.Params.logoText }}<span class="logo-accent">{{ site.Params.logoAccent }}</span></span>
+      {{- end }}
+      {{- with site.Params.logoText }}
+      <span class="logo-text">{{ . }}<span class="logo-accent">{{ site.Params.logoAccent }}</span></span>
+      {{- else }}
+      <span class="logo-text">{{ site.Title }}</span>
+      {{- end }}
     </a>
+
     <ul class="nav-links">
       {{- $page := . }}
+      {{- if site.Menus.main }}
       {{- range site.Menus.main }}
       <li><a href="{{ .URL }}" class="nav-link{{ if $page.IsMenuCurrent "main" . }} active{{ end }}">{{ .Name }}</a></li>
       {{- end }}
+      {{- else }}
+      {{- /* No menu configured: auto-build nav from content sections,
+             the about page, and the categories taxonomy. */}}
+      <li><a href="{{ site.Home.RelPermalink }}" class="nav-link{{ if $page.IsHome }} active{{ end }}">Home</a></li>
+      {{- $seen := slice }}
+      {{- range site.Sections.ByWeight.ByTitle }}
+      {{- $seen = $seen | append .RelPermalink }}
+      <li><a href="{{ .RelPermalink }}" class="nav-link{{ if $page.IsDescendant . }} active{{ end }}">{{ .Title | default (.Section | humanize | title) }}</a></li>
+      {{- end }}
+      {{- with site.GetPage "/about" }}
+      {{- if not (in $seen .RelPermalink) }}
+      <li><a href="{{ .RelPermalink }}" class="nav-link{{ if or (eq $page .) ($page.IsDescendant .) }} active{{ end }}">{{ .Title }}</a></li>
+      {{- end }}
+      {{- end }}
+      {{- with site.GetPage "/categories" }}
+      {{- if gt (len .Pages) 0 }}
+      <li><a href="{{ .RelPermalink }}" class="nav-link{{ if or (eq $page .) ($page.IsDescendant .) }} active{{ end }}">Categories</a></li>
+      {{- end }}
+      {{- end }}
+      {{- end }}
     </ul>
+
+    {{- partial "socials.html" . }}
+
     {{- with site.Params.navBadge }}
     {{- if .on }}
     <div class="nav-badge">

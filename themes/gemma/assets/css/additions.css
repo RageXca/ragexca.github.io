@@ -151,6 +151,35 @@ details summary:hover { color: var(--text); }
 }
 .details-body p:first-child { margin-top: 8px; }
 
+/* ---- Nav avatar + socials ---- */
+.nav-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  margin-right: 2px;
+  transition: border-color .2s, box-shadow .2s;
+}
+.logo:hover .nav-avatar {
+  border-color: var(--cyan);
+  box-shadow: 0 0 14px rgba(0,240,255,.4);
+}
+.nav-socials {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-left: auto;
+}
+.social-link {
+  color: var(--text-muted);
+  display: inline-flex;
+  transition: color .2s, transform .2s;
+}
+.social-link:hover { color: var(--cyan); transform: translateY(-1px); }
+.social-link svg { width: 17px; height: 17px; display: block; }
+@media (max-width: 1024px) { .nav-socials { margin-right: 16px; } }
+@media (max-width: 640px) { .nav-socials { display: none; } }
+
 /* ---- 404 ---- */
 .not-found {
   text-align: center;

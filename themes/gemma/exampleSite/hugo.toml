@@ -37,11 +37,23 @@ enableRobotsTXT = true
   logoIcon = "◈"
   logoText = "NEURAL"
   logoAccent = "WAVE"
+  # Avatar in the nav — a local path (avatar = "/img/me.jpg") or a remote URL
+  remote_avatar = "https://github.com/github.png"
   authorName = "NEURALWAVE-9"
   modelVersion = "v2.4.0"
   featuredTitlePlain = "Featured"
   featuredTitleAccent = "Articles"
   notFoundText = "Signal lost — this page drifted out of the grid."
+
+  # Social icon links (inline SVGs — no icon fonts). Supported icons:
+  # github, x (or twitter), youtube, rss, mail — anything else gets a link arrow.
+  socials = [
+    { icon = "github",  name = "GitHub",      url = "https://github.com/ragex" },
+    { icon = "x",       name = "X / Twitter", url = "https://x.com/ragexca" },
+    { icon = "youtube", name = "YouTube",     url = "https://www.youtube.com/@RageXca" },
+    { icon = "mail",    name = "Email",       url = "mailto:hello@example.org" },
+  ]
+  rss_icon = true
 
   # Ticker lines (shown doubled for a seamless loop)
   tickerItems = [

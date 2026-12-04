@@ -1,0 +1,22 @@
+{{- /* Social icon links in the nav. Config:
+       [[params.socials]]
+         icon = "github"   # github | x | youtube | rss | mail | <other→link icon>
+         name = "GitHub"   # tooltip / aria-label
+         url  = "https://..."
+       Plus params.rss_icon = true for a global RSS link. */}}
+{{- $socials := site.Params.socials }}
+{{- if or $socials site.Params.rss_icon }}
+<div class="nav-socials">
+  {{- range $socials }}
+  {{- $ext := hasPrefix .url "http" }}
+  <a href="{{ .url }}" class="social-link" title="{{ .name | default .icon }}" aria-label="{{ .name | default .icon }}"{{ if $ext }} target="_blank" rel="noopener noreferrer"{{ end }}>
+    {{- partial "icon.html" (dict "icon" .icon "name" .name) }}
+  </a>
+  {{- end }}
+  {{- if site.Params.rss_icon }}
+  <a href="{{ "index.xml" | relURL }}" class="social-link" title="RSS" aria-label="RSS">
+    {{- partial "icon.html" (dict "icon" "rss") }}
+  </a>
+  {{- end }}
+</div>
+{{- end }}

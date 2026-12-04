@@ -1,4 +1,19 @@
 <aside class="sidebar">
+  {{- $cats := site.Taxonomies.categories }}
+  {{- if $cats }}
+  {{- if gt (len $cats) 0 }}
+  <div class="sidebar-widget">
+    <div class="widget-title">Browse Categories</div>
+    <div class="tag-cloud">
+      {{- range $cats.Alphabetical }}
+      {{- $meta := partial "category-meta.html" (dict "name" .Page.Title) }}
+      <a href="{{ .Page.RelPermalink }}" class="tag tag-{{ $meta.color }}">{{ .Page.Title }}</a>
+      {{- end }}
+    </div>
+  </div>
+  {{- end }}
+  {{- end }}
+
   {{- $tags := site.Taxonomies.tags.Alphabetical }}
   {{- with $tags }}
   <div class="sidebar-widget">

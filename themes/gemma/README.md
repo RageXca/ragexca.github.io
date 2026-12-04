@@ -32,6 +32,9 @@ Everything site-specific lives in `[params]`:
 | Param | Purpose |
 |---|---|
 | `logoIcon`, `logoText`, `logoAccent` | Nav/footer logo (`◈` + `NEURAL` + `WAVE`) |
+| `avatar` / `remote_avatar` | Circular avatar in the nav — local path or URL (replaces the icon) |
+| `socials` | `[{ icon, name, url }]` — inline-SVG icons in the nav: `github`, `x`/`twitter`, `youtube`, `rss`, `mail`; unknown icons get a link arrow |
+| `rss_icon` | Adds an RSS icon after the socials (links to `/index.xml`) |
 | `navBadge` | `{ on, text }` — pulsing LIVE badge in the nav |
 | `hero` | `title`, `accent`, `suffix`, `sub`, `holoChar`, `eyebrow[]`, `ctas[]` |
 | `tickerItems` | Marquee lines (rendered twice for the seamless loop) |
@@ -45,6 +48,12 @@ Everything site-specific lives in `[params]`:
 | `notFoundText` | 404 message |
 
 Category `color` picks the accent: `cyan` · `purple` · `pink` · `yellow`.
+
+**Navigation:** configure `[menus]` (`main`) as usual. With no menu
+defined, the theme auto-builds the nav from your top-level content
+sections, the `/about` page, and the categories taxonomy — so a bare
+site still gets working links. The blog sidebar also shows a
+"Browse Categories" widget whenever a `categories` taxonomy exists.
 
 ## Content
 
