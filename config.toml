@@ -1,6 +1,12 @@
 baseURL = "https://ragex.ca/"
-languageCode = "en-us"
+locale = "en-US"
 title = "R.A.G.E.X."
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      # Content posts embed raw HTML — Goldmark drops it without this
+      unsafe = true
 theme = "gemma"
 enableRobotsTXT = true
 enableGitInfo = true
