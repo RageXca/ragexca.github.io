@@ -1,0 +1,169 @@
+# Gemma Theme — Feature Summary & Documentation
+
+Cyberpunk NEURALWAVE design system as a reusable Hugo theme.
+Verified on Hugo **0.128.0 extended** (CI pin) and current Hugo; no Sass
+required, zero CDN dependencies — every script and font is vendored.
+
+```
+Copy `themes/gemma/` into your site and set `theme = "gemma"`.
+No config edits required: the theme falls back to Poison-style params
+(brand, brand_image, github_url, socials, footer) so existing sites work as-is.
+```
+
+---
+
+## Configuration reference (`params`)
+
+| Param | Default | Documentation |
+|---|---|---|
+| `brand` / `brand_image` | — | Logo text and nav avatar. Falls back to Poison's `brand` / `brand_image` params, then `site.Title` / `avatar.html` |
+| `github_url`, `twitter_url`/`x_url`, `youtube_url`, `email_url` | — | Social icons in the nav; auto-derived when `params.socials` is unset |
+| `categories` | taxonomy | Ordered list of `{ name, icon, color, desc }` driving the home strip, terms page and badge colors. Unset, it derives cards from your content's frontmatter |
+| `toc` | `true` | "On This Page" TOC in the post sidebar (Hugo `.Fragments`) |
+| `tocTitle` | `"On This Page"` | Rename the TOC widget |
+| `search` | `false` | Client-side fuzzy search. Requires JSON output: `[outputs] home = ["HTML", "JSON"]`. Hotkey `Ctrl+K`, `esc` closes |
+| `themeToggle` | `false` | Dark/light toggle in the nav. Choice persists in `localStorage("gemma-theme")`. Light palette: `assets/css/light.css` |
+| `fonts` | `"google"` | Set `"local"` to self-host the 12 vendored latin woff2 fonts (Inter, Orbitron, Rajdhani, JetBrains Mono — ~300 KB, zero external requests) |
+| `comments` | off | `{ provider = "disqus" \| "giscus" \| "utterances", ... }` — disqus reads the root `disqusShortname`; giscus/utterances take `[params.comments.giscus] repo/repoId/category…` |
+| `footer` | auto | `{ tagline, columns[], copyright, buildLabel }`. Unset, the footer auto-builds a **Navigate** column from your menus + `© year site.Title` + description tagline |
+| `readProgress` | `true` | Neon reading-progress bar (2px cyan→purple→pink) fixed to the top of posts |
+| `breadcrumbs` | `true` | `Home / Section / Page` trail on posts and wiki pages; resolves the top-level section so nested date folders don't clutter it |
+| `copyCode` | `true` | COPY / COPIED ✓ button on every fenced code block (clipboard API with `execCommand` fallback) |
+| `backTop` | `true` | Floating ◈ back-to-top button, appears after ~1.5 screens of scroll |
+| `lightbox` | `true` | Pure-CSS `:target` image zoom overlay — no JS. Click image to open, click anywhere to close |
+| `og_image` | — | Fallback share image for posts without a cover |
+| `twitter` | — | X handle → `twitter:site` meta (e.g. `twitter = "ragexca"`) |
+| `notFoundText` | default | 404 page message |
+
+Any feature can be disabled per site (`lightbox = false`) — posts/pages
+also accept per-page overrides where noted below.
+
+---
+
+## Content frontmatter reference
+
+```toml
++++
+title = "My Post"
+date = 2025-06-02
+description = "Used for card summaries + og:description meta"
+
+# Cover image — a file in the page bundle; resized to 800×450 WebP
+# for the card grid and the single-post banner (gradient art otherwise)
+image = "cover.jpg"
+
+# Single-post banner aesthetics
+art = 3                # gradient mat index (fallback when no cover)
+glyph = '◈ ▣ ◉'       # decorative glyphs in the banner
+author = "NEURALWAVE-9"
+
+# TOC — hide on this page only / rename the widget
+toc = true
+tocTitle = "Contents"
+
+# Sidebar extra rows ("About This Article")
+[[specs]]
+  key = "Runtime"
+  val = "6 min"
+
+# Series — string OR list; puts the post in a numbered series box
+# (publish order, current post marked "◂ you are here")
+series = "Docker"          # or series = ["Docker"]
+
+categories = ["Homelab"]
+tags = ["docker", "vpn"]
++++
+```
+
+**Archives page** — create `content/archives.md`:
+
+```markdown
+---
+title: "Archive"
+layout: "archives"
+---
+```
+
+Renders all regular pages grouped by publish year with a
+`TOTAL ARCHIVE: N transmissions · W words` header; undated pages group
+under "Undated".
+
+---
+
+## Shortcodes
+
+**`details`** — collapsible block (drop-in Poison replacement):
+
+```markdown
+{{</* details summary="System requirements" */>}}
+Markdown body hidden until expanded…
+{{</* /details */>}}
+```
+
+**`gallery`** — responsive image grid with the lightbox; positional
+arguments are image paths (page-bundle resources or remote URLs):
+
+```markdown
+{{</* gallery "screenshots/01.jpg" "screenshots/02.jpg" "https://example.com/x.jpg" */>}}
+```
+
+---
+
+## Built-in automation
+
+| Feature | How it works |
+|---|---|
+| **SEO / social meta** | `og:title/type/url/description/image`, `article:published_time`/`modified_time`/`article:tag`, `twitter:card` (large when an image exists), plus **JSON-LD `BlogPosting` schema** on every post (author, publisher, dates, keywords). `og:image` priority: page cover → `og_image` → none |
+| **Favicon** | Ships a neon ◈ `favicon.svg`; override with `params.favicon = "/img/favicon.ico"` |
+| **Font preloads** | With `fonts = "local"`, the four headline weights (Inter 400, Orbitron 700, Rajdhani 600, JetBrains Mono 400) are preloaded with `crossorigin` — no swap flash |
+| **Code-block language label** | Fenced blocks show their language (`bash`, `yml`, …) top-left, mono uppercase, next to the COPY button |
+| **Anchor scroll offset** | Heading anchors from the TOC land 90px below the sticky nav (`scroll-margin-top`) |
+| **Skip-to-content** | Keyboard-focusable "Skip to content" link (a11y), first element in `<body>`, jumps to `<main id="main">` |
+| **Related posts** | Theme ships a `[related]` config (tags ×80, categories ×60, newer included). Sidebar widget falls back to same-category, then most recent |
+| **Prev / next nav** | Bottom of every post; labels derive from real dates ("← Previous" / "Next →"), immune to Hugo's direction semantics |
+| **Last-modified stamp** | "Updated …" in the post meta when lastmod ≠ date. For real dates add `enableGitInfo = true` and CI checkout `fetch-depth: 0` |
+| **Category strip** | 3-tier fallback: curated `params.categories` → live `categories` taxonomy (top 8 by count, needs `categories = 'categories'` under `[taxonomies]`) → frontmatter-derived cards |
+| **Auto socials / footer** | No `params.socials` → icons from `github_url`/`twitter_url`/`youtube_url`/`email_url`. No `params.footer` → Navigate column from menus + auto copyright |
+| **404** | Themed 404 page with return link (`notFoundText` to customize) |
+
+---
+
+## JavaScript inventory (all vendored, vanilla)
+
+| File | Purpose | Loads when |
+|---|---|---|
+| `js/fuse.min.js` | Fuse.js 7.1.0 | `params.search` |
+| `js/search.js` | Overlay, Ctrl+K/esc, weighted scoring (title 3 / tags 2 / summary 1 / content 0.5) | `params.search` |
+| `js/theme.js` | Dark/light toggle + persistence | `params.themeToggle` |
+| `js/toc.js` | TOC scroll-spy (`.toc-active` highlight) | TOC rendered |
+| `js/copy.js` | Code-block copy buttons (event delegation) | default; `copyCode = false` to disable |
+
+Progress bar, back-to-top and the lightbox are inline/CSS — zero extra
+requests.
+
+## Fonts
+
+12 vendored latin woff2 (~300 KB): **Inter** 300/400/500 · **Orbitron**
+400/700/900 · **Rajdhani** 400/500/600/700 · **JetBrains Mono** 400/600.
+Enable with `fonts = "local"`; otherwise the Google Fonts URL loads
+(`googleFontsURL` to override). Preloading is on the roadmap.
+
+## Minimum configuration for a new site
+
+```toml
+baseURL = "https://example.org/"
+title = "My Site"
+theme = "gemma"
+enableGitInfo = true
+
+[params]
+  themeToggle = true
+  fonts = "local"
+  search = true
+
+[outputs]
+  home = ["HTML", "JSON"]   # required by the search index
+```
+
+…and `[taxonomies] categories = 'categories'` if you want live category
+links in the home strip.

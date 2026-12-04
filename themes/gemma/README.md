@@ -55,7 +55,8 @@ Everything site-specific lives in `[params]`:
 | `breadcrumbs` | `Home / Section / Page` trail on posts and wiki pages — default on |
 | `copyCode` | COPY button on fenced code blocks — default on |
 | `backTop` | Floating back-to-top button after ~1.5 screens of scroll — default on |
-| `og_image` | Fallback share image when a post has no cover |
+| `og_image` | Fallback share image for posts without a cover |
+| `favicon` | Site icon — defaults to the bundled neon ◈ `favicon.svg`; point at your own `/img/favicon.ico` to override |
 | `twitter` | X handle → `twitter:site` meta (e.g. `twitter = "ragexca"`) |
 | `comments` | `{ provider = "disqus" \| "giscus" \| "utterances", ... }` — off by default; disqus reads root `disqusShortname`, giscus/utterances take `[params.comments.giscus]` repo/repoId/etc. |
 | `notFoundText` | 404 message |

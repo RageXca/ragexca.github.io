@@ -3,6 +3,7 @@ languageCode = "en-us"
 title = "R.A.G.E.X."
 theme = "gemma"
 enableRobotsTXT = true
+enableGitInfo = true
 disqusShortname = "ragexca"
 
 [pagination]
@@ -76,6 +77,9 @@ disqusShortname = "ragexca"
   # Comments: "disqus" (root disqusShortname below), "giscus", "utterances", or "" (off)
   [params.comments]
     provider = "disqus"
+
+  # X handle for twitter:site meta on shared links
+  twitter = "ragexca"
 
   [params.navBadge]
     on = false

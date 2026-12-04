@@ -1,0 +1,4 @@
+themes/gemma/exampleSite/public/
+themes/gemma/exampleSite/resources/
+themes/gemma/exampleSite/.hugo_build.lock
+config.toml.bck

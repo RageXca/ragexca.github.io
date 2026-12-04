@@ -10,7 +10,13 @@
 
 {{- /* Fonts: params.fonts = "local" self-hosts (no external requests);
        anything else uses Google Fonts (params.googleFontsURL overrides the URL). */}}
+{{- $favicon := site.Params.favicon | default "favicon.svg" }}
+<link rel="icon" href="{{ $favicon | relURL }}"{{ if strings.HasSuffix $favicon ".svg" }} type="image/svg+xml"{{ end }} />
 {{- if eq (site.Params.fonts | default "google") "local" }}
+<link rel="preload" href="{{ "fonts/Inter-400.woff2" | relURL }}" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="{{ "fonts/Orbitron-700.woff2" | relURL }}" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="{{ "fonts/Rajdhani-600.woff2" | relURL }}" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="{{ "fonts/JetBrainsMono-400.woff2" | relURL }}" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="{{ (resources.Get "css/fonts-local.css").RelPermalink }}" />
 {{- else }}
 {{- $fonts := site.Params.googleFontsURL | default "https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Orbitron:wght@400;700;900&family=JetBrains+Mono:wght@400;600&family=Inter:wght@300;400;500&display=swap" }}

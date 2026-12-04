@@ -22,12 +22,12 @@
 
 <div class="container">
   <div class="blog-layout">
-    <main class="blog-grid">
+    <div class="blog-grid">
       {{- range $i, $p := .Paginator.Pages }}
       {{- partial "post-card.html" (dict "p" $p "variant" "horiz" "showExcerpt" true "showAuthor" false) }}
       {{- end }}
       {{- partial "pagination.html" . }}
-    </main>
+    </div>
     {{- partial "sidebar/blog.html" . }}
   </div>
 </div>
