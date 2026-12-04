@@ -4,9 +4,16 @@
 {{- $variant := .variant | default "horiz" }}
 {{- $art := 1 }}{{ with $p.Params.art }}{{ $art = . }}{{ end }}
 {{- $catName := "" }}{{ with $p.Params.categories }}{{ $catName = index . 0 }}{{ end }}
+{{- $cover := partial "cover.html" $p }}
 <article class="card card-{{ $variant }}">
   <div class="card-img-wrap">
+    {{- if $cover.res }}
+    <img class="card-cover" src="{{ $cover.res.RelPermalink }}" alt="{{ $p.Title }}" loading="lazy" />
+    {{- else if $cover.url }}
+    <img class="card-cover" src="{{ $cover.url }}" alt="{{ $p.Title }}" loading="lazy" />
+    {{- else }}
     <div class="card-img card-img-{{ $art }}"></div>
+    {{- end }}
     {{- with $catName }}
     {{- $meta := partial "category-meta.html" (dict "name" .) }}
     <span class="card-cat cat-{{ $meta.color }}">{{ . }}</span>

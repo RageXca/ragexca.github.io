@@ -1,0 +1,15 @@
+{{- /* Table of contents for the single-post sidebar. Renders nested h2/h3
+       links from Hugo .Fragments. Disabled with frontmatter `toc: false`
+       or site param `toc = false`. Hidden when fewer than 2 top headings. */}}
+{{- if and (ne .Params.toc false) (ne (site.Params.toc) false) }}
+  {{- $toc := .Fragments.ToHTML 2 3 false }}
+  {{- if and $toc (gt (len .Fragments.Identifiers) 1) }}
+  <div class="sidebar-widget toc-widget">
+    <div class="widget-title">{{ site.Params.tocTitle | default "On This Page" }}</div>
+    <div class="toc-list">
+      {{ $toc }}
+    </div>
+  </div>
+  <script src="{{ "js/toc.js" | relURL }}" defer></script>
+  {{- end }}
+{{- end }}

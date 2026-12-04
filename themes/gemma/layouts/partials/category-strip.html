@@ -1,0 +1,75 @@
+{{- /* "Browse by Category" strip (home) — ported from the reference design.
+       Card sources, in priority order:
+       1. params.categories        — curated order, icons, colors
+       2. categories taxonomy      — terms by article count (needs
+                                    `categories = 'categories'` in [taxonomies])
+       3. page frontmatter         — distinct names from posts, first-seen
+                                    order (works with NO taxonomy registered;
+                                    cards link to "#" since term pages don't
+                                    exist until the taxonomy is registered)
+       Renders nothing when there is no data. */}}
+{{- $iconCycle := slice "◈" "◉" "◇" "◎" "⬡" }}
+{{- $colorCycle := slice "cyan" "purple" "pink" "yellow" }}
+{{- $cards := slice }}
+{{- $counts := dict }}
+
+{{- if site.Params.categories }}
+  {{- range site.Params.categories }}
+  {{- $cards = $cards | append (dict "name" .name "icon" (.icon | default "◈") "color" (.color | default "cyan")) }}
+  {{- end }}
+{{- else }}
+  {{- $tax := site.Taxonomies.categories }}
+  {{- if $tax }}
+    {{- if gt (len $tax) 0 }}
+    {{- range $i, $t := first 8 $tax.ByCount }}
+    {{- $cards = $cards | append (dict "name" $t.Page.Title "icon" (index $iconCycle (mod $i 5)) "color" (index $colorCycle (mod $i 4))) }}
+    {{- end }}
+    {{- end }}
+  {{- else }}
+    {{- /* No taxonomy registered — derive from frontmatter directly. */}}
+    {{- range site.RegularPages }}
+    {{- $cats := .Params.categories }}
+    {{- if reflect.IsSlice $cats }}
+      {{- range $cats }}
+      {{- $k := lower (printf "%v" .) }}
+      {{- $c := index $counts $k | default 0 }}
+      {{- $counts = merge $counts (dict $k (add $c 1)) }}
+      {{- end }}
+    {{- end }}
+    {{- end }}
+    {{- $seen := slice }}
+    {{- range site.RegularPages }}
+    {{- $cats := .Params.categories }}
+    {{- if reflect.IsSlice $cats }}
+      {{- range $cats }}
+      {{- $n := printf "%v" . }}
+      {{- $k := lower $n }}
+      {{- if and (not (in $seen $k)) (lt (len $cards) 8) }}
+        {{- $seen = $seen | append $k }}
+        {{- $cards = $cards | append (dict "name" $n "icon" (index $iconCycle (mod (sub (len $seen) 1) 5)) "color" (index $colorCycle (mod (sub (len $seen) 1) 4))) }}
+      {{- end }}
+      {{- end }}
+    {{- end }}
+    {{- end }}
+  {{- end }}
+{{- end }}
+
+{{- if gt (len $cards) 0 }}
+<section class="section section-dark">
+  <div class="container">
+    <h2 class="section-title center">Browse by <span class="gradient-text">Category</span></h2>
+    <div class="cat-grid">
+      {{- range $cards }}
+      {{- $term := partial "term-page.html" (dict "name" .name) }}
+      {{- $count := 0 }}{{ with $term }}{{ $count = len .Pages }}{{ end }}
+      {{- if eq $count 0 }}{{ $count = index $counts (lower .name) | default 0 }}{{ end }}
+      <a href="{{ with $term }}{{ .RelPermalink }}{{ else }}#{{ end }}" class="cat-card h-{{ .color }}">
+        <div class="cat-icon" style="color:var(--{{ .color }});">{{ .icon }}</div>
+        <div class="cat-name">{{ .name }}</div>
+        <div class="cat-count">{{ $count }} {{ if eq $count 1 }}article{{ else }}articles{{ end }}</div>
+      </a>
+      {{- end }}
+    </div>
+  </div>
+</section>
+{{- end }}

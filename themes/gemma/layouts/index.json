@@ -1,0 +1,16 @@
+{{- /* Client-side search index (built-in JSON output format).
+       Enable with: params.search = true  AND
+       [outputs] home = ["HTML", "JSON"] */}}
+{{- $items := slice }}
+{{- range where site.Pages "Kind" "in" (slice "page" "section") }}
+  {{- if and .Content (ne .RelPermalink site.Home.RelPermalink) }}
+    {{- $items = $items | append (dict
+        "title" .Title
+        "href" .RelPermalink
+        "section" (.Section | default "site")
+        "summary" (.Summary | default "" | plainify | truncate 160)
+        "tags" (.Params.tags | default slice)
+        "content" (.Plain | truncate 4000)) }}
+  {{- end }}
+{{- end }}
+{{- $items | jsonify }}

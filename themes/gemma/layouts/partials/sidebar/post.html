@@ -1,4 +1,6 @@
 <aside class="sidebar">
+  {{- partial "toc.html" . }}
+
   {{- /* Related posts: same primary category, else most recent */}}
   {{- $related := slice }}
   {{- with .Params.categories }}

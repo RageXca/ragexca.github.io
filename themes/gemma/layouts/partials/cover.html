@@ -1,0 +1,25 @@
+{{- /* Resolves a page's cover image. Input: page. Returns dict:
+       { "res": processed resource | nil, "url": string | "" }.
+       Sources (in order): frontmatter `image` (page bundle resource,
+       resized to 800x450 webp) → frontmatter `image` as a remote URL →
+       legacy `bannerImage` / `cover` params. nil when none. */}}
+{{- $name := "" }}
+{{- with .Params.image }}{{ $name = printf "%v" . }}{{ end }}
+{{- if not $name }}{{ with .Params.cover }}{{ $name = printf "%v" . }}{{ end }}{{ end }}
+
+{{- $out := dict "res" nil "url" "" }}
+{{- with $name }}
+  {{- if hasPrefix . "http" }}
+    {{- $out = dict "res" nil "url" . }}
+  {{- else }}
+    {{- $res := $.Resources.GetMatch . }}
+    {{- with $res }}
+      {{- $out = dict "res" (.Resize "800x450 webp q80") "url" "" }}
+    {{- else }}
+      {{- $out = dict "res" nil "url" . }}
+    {{- end }}
+  {{- end }}
+{{- else }}
+  {{- with .Params.bannerImage }}{{ $out = dict "res" nil "url" . }}{{ end }}
+{{- end }}
+{{- return $out }}

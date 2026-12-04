@@ -7,16 +7,36 @@
 <meta name="description" content="{{ . }}" />
 {{- end }}
 
+{{- /* Fonts: params.fonts = "local" self-hosts (no external requests);
+       anything else uses Google Fonts (params.googleFontsURL overrides the URL). */}}
+{{- if eq (site.Params.fonts | default "google") "local" }}
+<link rel="stylesheet" href="{{ (resources.Get "css/fonts-local.css").RelPermalink }}" />
+{{- else }}
 {{- $fonts := site.Params.googleFontsURL | default "https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Orbitron:wght@400;700;900&family=JetBrains+Mono:wght@400;600&family=Inter:wght@300;400;500&display=swap" }}
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="{{ $fonts }}" rel="stylesheet" />
+{{- end }}
 
 {{- $base := resources.Get "css/main.css" }}
 {{- $additions := resources.Get "css/additions.css" }}
-{{- $css := slice $base $additions | resources.Concat "css/gemma.css" | minify | fingerprint }}
+{{- $cssParts := slice $base $additions }}
+{{- if site.Params.themeToggle }}
+{{- $light := resources.Get "css/light.css" }}
+{{- $cssParts = $cssParts | append $light }}
+{{- end }}
+{{- $css := $cssParts | resources.Concat "css/gemma.css" | minify | fingerprint }}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}" />
 
 {{- with site.Params.favicon }}
 <link rel="icon" href="{{ . | relURL }}" />
+{{- end }}
+
+{{- if site.Params.search }}
+<script src="{{ "js/fuse.min.js" | relURL }}" defer></script>
+<script src="{{ "js/search.js" | relURL }}" defer></script>
+{{- end }}
+{{- if site.Params.themeToggle }}
+<script>try{if(localStorage.getItem('gemma-theme')==='light'){document.documentElement.setAttribute('data-theme','light');}}catch(e){}</script>
+<script src="{{ "js/theme.js" | relURL }}" defer></script>
 {{- end }}

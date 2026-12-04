@@ -28,8 +28,11 @@
 <div class="container">
   <div class="post-layout">
     <article>
-      {{- with .Params.bannerImage }}
-      <img class="post-img-banner" src="{{ . | relURL }}" alt="{{ .Title }}" />
+      {{- $cover := partial "cover.html" . }}
+      {{- if $cover.res }}
+      <img class="post-img-banner" src="{{ $cover.res.RelPermalink }}" alt="{{ .Title }}" />
+      {{- else if $cover.url }}
+      <img class="post-img-banner" src="{{ $cover.url }}" alt="{{ .Title }}" />
       {{- else }}
       <div class="post-img-banner">
         <div class="post-img-banner-glyph">{{ .Params.glyph | default "◈ 脳 ◉" }}</div>
@@ -50,6 +53,8 @@
         </div>
       </div>
       {{- end }}
+
+      {{- partial "comments.html" . }}
     </article>
 
     {{- partial "sidebar/post.html" . }}

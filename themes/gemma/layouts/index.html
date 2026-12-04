@@ -28,25 +28,8 @@
   </div>
 </section>
 
-{{/* ---- CATEGORY STRIP (params-driven, real counts) ---- */}}
-{{- if site.Params.categories }}
-<section class="section section-dark">
-  <div class="container">
-    <h2 class="section-title center">Browse by <span class="gradient-text">Category</span></h2>
-    <div class="cat-grid">
-      {{- range site.Params.categories }}
-      {{- $term := partial "term-page.html" (dict "name" .name) }}
-      {{- $count := 0 }}{{ with $term }}{{ $count = len .Pages }}{{ end }}
-      <a href="{{ with $term }}{{ .RelPermalink }}{{ else }}#{{ end }}" class="cat-card">
-        <div class="cat-icon" style="color:var(--{{ .color | default "cyan" }});">{{ .icon | default "◈" }}</div>
-        <div class="cat-name">{{ .name }}</div>
-        <div class="cat-count">{{ $count }} {{ if eq $count 1 }}article{{ else }}articles{{ end }}</div>
-      </a>
-      {{- end }}
-    </div>
-  </div>
-</section>
-{{- end }}
+{{/* ---- CATEGORY STRIP (params-driven, or derived from content taxonomy) ---- */}}
+{{ partial "category-strip.html" . }}
 
 {{/* ---- RECENT POSTS: numbered rows, posts 5-9 ---- */}}
 <section class="section">

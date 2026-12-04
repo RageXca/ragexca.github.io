@@ -39,7 +39,20 @@
       {{- end }}
     </ul>
 
-    {{- partial "socials.html" . }}
+    <div class="nav-actions">
+      {{- if site.Params.search }}
+      <button id="search-toggle" class="search-toggle" aria-label="Search" title="Search (Ctrl+K)">
+        {{- partial "icon.html" (dict "icon" "search") }}
+      </button>
+      {{- end }}
+      {{- if site.Params.themeToggle }}
+      <button id="theme-toggle" class="theme-toggle" aria-label="Toggle light/dark theme" title="Toggle theme">
+        <span class="ti ti-moon">{{- partial "icon.html" (dict "icon" "moon") }}</span>
+        <span class="ti ti-sun">{{- partial "icon.html" (dict "icon" "sun") }}</span>
+      </button>
+      {{- end }}
+      {{- partial "socials.html" . }}
+    </div>
 
     {{- with site.Params.navBadge }}
     {{- if .on }}

@@ -45,6 +45,12 @@ Everything site-specific lives in `[params]`:
 | `footer` | `tagline`, `columns[]`, `copyright`, `buildLabel` |
 | `authorName`, `modelVersion` | Post byline + "Model ver." spec row |
 | `googleFontsURL` | Override the default Google Fonts (Orbitron/Rajdhani/JetBrains Mono/Inter) |
+| `fonts` | Set to `"local"` to self-host the vendored latin woff2 fonts (no external requests) |
+| `toc` | Post-sidebar table of contents — default on; per-post off with `toc = false` frontmatter; `tocTitle` renames the widget |
+| `search` | Client-side fuzzy search (magnifier in nav, Ctrl+K). Requires `[outputs] home = ["HTML", "JSON"]` |
+| `themeToggle` | Dark/light toggle in the nav; choice persists in `localStorage("gemma-theme")`. Light palette lives in `assets/css/light.css` |
+| `tocTitle` | Rename the "On This Page" TOC widget |
+| `comments` | `{ provider = "disqus" \| "giscus" \| "utterances", ... }` — off by default; disqus reads root `disqusShortname`, giscus/utterances take `[params.comments.giscus]` repo/repoId/etc. |
 | `notFoundText` | 404 message |
 
 Category `color` picks the accent: `cyan` · `purple` · `pink` · `yellow`.
@@ -55,15 +61,28 @@ sections, the `/about` page, and the categories taxonomy — so a bare
 site still gets working links. The blog sidebar also shows a
 "Browse Categories" widget whenever a `categories` taxonomy exists.
 
+**Search wiring** (when `search = true`):
+
+```toml
+[outputs]
+  home = ["HTML", "JSON"]
+```
+
+The index (`/index.json`) covers every page and section with content —
+missing output just leaves the box inert, nothing breaks.
+
 ## Content
 
-Posts support these frontmatter keys (see `archetypes/posts.md`):
+Post frontmatter keys (see `archetypes/posts.md`):
 
 - `categories`, `tags` — real Hugo taxonomies; the first category becomes
   the card badge and drives the accent color
+- `image` — cover image (page-bundle file → auto-resized 800×450 WebP for
+  card + banner; a URL string also works; `cover`/`bannerImage` accepted
+  as aliases). Without one, the gradient art mats render.
+- `toc` — set `false` to hide the sidebar table of contents on this post
 - `art` — card art variant `1`–`4` (gradient mat + decorative glyph)
 - `glyph` — single-post banner glyph (default `◈ 脳 ◉`)
-- `bannerImage` — replaces the gradient banner with a real image
 - `author` — per-post byline override
 - `specs` — extra `About This Article` sidebar rows (`{ key, val }`)
 
@@ -76,11 +95,17 @@ Blog list page (`content/posts/_index.md`) accepts `eyebrow`,
 
 ## Pages
 
-- **Home** — hero, ticker, featured grid (1 large + 3 stacked), category
-  strip, numbered recent rows, newsletter
+- **Home** — hero, ticker, featured grid (1 large + 3 stacked), "Browse by
+  Category" strip, numbered recent rows, newsletter. The strip uses
+  `params.categories` when set; otherwise it derives cards from the
+  categories taxonomy (by count) or, if no taxonomy is registered, from
+  post frontmatter (links go live once `categories = 'categories'` is
+  added under `[taxonomies]`).
 - **Blog** — paginated horizontal cards + sidebar (tag cloud / recent / about)
 - **Single post** — post hero, gradient banner, content, tags, related-posts
   and spec sidebar
+- **Archives** — every post grouped by year with a totals line; create
+  `content/archives.md` with `layout: archives` and add it to your menu
 - **Categories** — terms page with description cards and live counts
 - **About**, **404** — via the shared design system
 

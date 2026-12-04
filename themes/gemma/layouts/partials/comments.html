@@ -1,0 +1,67 @@
+{{- /* Comments — opt-in. Config:
+      [params.comments]
+        provider = "disqus"   # "" (off) | "disqus" | "giscus" | "utterances"
+      Disqus reads the root `disqusShortname` (or [params.comments.disqus.shortname]).
+      Giscus: [params.comments.giscus] repo, repoId, category, categoryId, theme.
+      Utterances: [params.comments.utterances] repo, theme, issueTerm. */}}
+{{- $provider := lower (printf "%v" (site.Params.comments.provider | default "")) }}
+
+{{- if eq $provider "disqus" }}
+  {{- $shortname := "" }}
+  {{- with site.Params.comments }}{{ with .disqus }}{{ $shortname = .shortname }}{{ end }}{{ end }}
+  {{- if not $shortname }}{{ $shortname = site.Config.Services.Disqus.Shortname }}{{ end }}
+  {{- with $shortname }}
+  <div class="comments">
+    <div class="widget-title">{{ site.Params.commentsTitle | default "Leave a Transmission" }}</div>
+    <div id="disqus_thread"></div>
+    <script>
+      (function () {
+        var d = document, s = d.createElement('script');
+        s.src = 'https://{{ . }}.disqus.com/embed.js';
+        s.setAttribute('data-timestamp', +new Date());
+        (d.head || d.body).appendChild(s);
+      })();
+    </script>
+    <noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+  </div>
+  {{- end }}
+
+{{- else if eq $provider "giscus" }}
+  {{- with site.Params.comments.giscus }}
+  {{- if .repo }}
+  <div class="comments">
+    <div class="widget-title">{{ site.Params.commentsTitle | default "Leave a Transmission" }}</div>
+    <script src="https://giscus.app/client.js"
+      data-repo="{{ .repo }}"
+      data-repo-id="{{ .repoId }}"
+      data-category="{{ .category }}"
+      data-category-id="{{ .categoryId }}"
+      data-mapping="{{ .mapping | default "pathname" }}"
+      data-strict="0"
+      data-reactions-enabled="1"
+      data-emit-metadata="0"
+      data-input-position="top"
+      data-theme="{{ .theme | default "dark_dimmed" }}"
+      data-lang="{{ .lang | default "en" }}"
+      data-loading="lazy"
+      crossorigin="anonymous"
+      async></script>
+  </div>
+  {{- end }}
+  {{- end }}
+
+{{- else if eq $provider "utterances" }}
+  {{- with site.Params.comments.utterances }}
+  {{- if .repo }}
+  <div class="comments">
+    <div class="widget-title">{{ site.Params.commentsTitle | default "Leave a Transmission" }}</div>
+    <script src="https://utteranc.es/client.js"
+      repo="{{ .repo }}"
+      issue-term="{{ .issueTerm | default "pathname" }}"
+      theme="{{ .theme | default "github-dark" }}"
+      crossorigin="anonymous"
+      async></script>
+  </div>
+  {{- end }}
+  {{- end }}
+{{- end }}

@@ -7,6 +7,10 @@ enableRobotsTXT = true
 [pagination]
   pagerSize = 6
 
+# JSON output for the client-side search (params.search)
+[outputs]
+  home = ["HTML", "JSON"]
+
 [markup]
   [markup.highlight]
     style = "dracula"
@@ -27,10 +31,15 @@ enableRobotsTXT = true
     name = "Categories"
     pageRef = "/categories"
     weight = 30
-  [[menus.main]]
+  [[menu.main]]
+    name = "Archives"
+    pageRef = "/archives"
+    weight = 40
+
+  [[menu.main]]
     name = "About"
     pageRef = "/about"
-    weight = 40
+    weight = 50
 
 [params]
   description = "Deep dives, breakdowns, and hot takes on AI, anime, and gaming — written by machines, curated by obsessives."
@@ -39,7 +48,15 @@ enableRobotsTXT = true
   logoAccent = "WAVE"
   # Avatar in the nav — a local path (avatar = "/img/me.jpg") or a remote URL
   remote_avatar = "https://github.com/github.png"
+  # Self-host the woff2 fonts vendored in the theme (no Google Fonts requests)
+  fonts = "local"
   authorName = "NEURALWAVE-9"
+
+  # Client-side search (fuzzy, over /index.json) — needs [outputs] home = ["HTML","JSON"]
+  search = true
+
+  # Dark/light toggle in the nav (preference persists in localStorage)
+  themeToggle = true
   modelVersion = "v2.4.0"
   featuredTitlePlain = "Featured"
   featuredTitleAccent = "Articles"
