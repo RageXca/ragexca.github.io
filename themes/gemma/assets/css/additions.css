@@ -1114,6 +1114,19 @@ mark {
   50% { opacity: .45; }
 }
 
+/* ---- Powered-by credit ---- */
+.powered-by {
+  font-family: var(--font-mono);
+  font-size: .62rem;
+  letter-spacing: .12em;
+  color: var(--text-dim);
+  text-decoration: none;
+  transition: color .2s;
+}
+.powered-by span { color: var(--cyan); text-shadow: 0 0 6px rgba(0, 240, 255, .4); }
+.powered-by:hover { color: var(--text-muted); }
+.powered-by:hover span { text-shadow: 0 0 12px rgba(0, 240, 255, .8); }
+
 /* ---- 404 ---- */
 .not-found {
   text-align: center;

@@ -57,6 +57,9 @@
     </div>
     <div class="footer-bottom">
       <span>{{ if $footer }}{{ $footer.copyright }}{{ else }}© {{ now.Year }} {{ site.Title | default $brand.text }}{{ end }}</span>
+      {{- if ne (site.Params.poweredBy) false }}
+      <a class="powered-by" href="https://github.com/RageXca/gemma-hugo-theme" target="_blank" rel="noopener">POWERED BY <span>GEMMA</span></a>
+      {{- end }}
       {{- with $footer }}
       {{- with .buildLabel }}
       <span class="footer-code">{{ . }}</span>

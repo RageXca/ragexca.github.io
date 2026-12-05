@@ -58,6 +58,7 @@ Everything site-specific lives in `[params]`:
 | `copyCode` | COPY button on fenced code blocks — default on |
 | `backTop` | Floating back-to-top button after ~1.5 screens of scroll — default on |
 | `codeFold` | Fold code blocks longer than 20 lines behind a SHOW ALL toggle — default on |
+| `poweredBy` | "POWERED BY GEMMA" footer credit linking to the theme repo — default on; set `poweredBy = false` to remove |
 | `og_image` | Fallback share image for posts without a cover |
 | `favicon` | Site icon — defaults to the bundled neon ◈ `favicon.svg`; point at your own `/img/favicon.ico` to override |
 | `twitter` | X handle → `twitter:site` meta (e.g. `twitter = "ragexca"`) |
