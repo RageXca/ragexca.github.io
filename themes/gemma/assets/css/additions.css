@@ -988,6 +988,132 @@ mark {
   margin-top: 8px;
 }
 
+/* ---- Responsive video facade ---- */
+.yt-facade {
+  position: relative;
+  display: block;
+  max-width: 760px;
+  margin: 24px auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  text-decoration: none;
+  transition: border-color .2s, box-shadow .2s;
+}
+.yt-facade:hover { border-color: var(--cyan); box-shadow: 0 0 24px rgba(0, 240, 255, .18); }
+.yt-facade img { display: block; width: 100%; }
+.yt-play {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 68px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(6, 8, 16, .8);
+  border: 1px solid var(--cyan);
+  border-radius: 12px;
+  color: var(--cyan);
+  font-size: 1.1rem;
+  transition: background .2s, box-shadow .2s;
+}
+.yt-facade:hover .yt-play { background: rgba(0, 240, 255, .25); box-shadow: 0 0 20px rgba(0, 240, 255, .5); }
+
+/* ---- Code-block collapse (long blocks) ---- */
+.codeblock.collapsed .codeblock-inner {
+  max-height: 320px;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(#000 65%, transparent);
+  mask-image: linear-gradient(#000 65%, transparent);
+}
+.codeblock-toggle {
+  display: block;
+  width: 100%;
+  text-align: center;
+  background: none;
+  border: none;
+  border-top: 1px solid var(--border);
+  color: var(--cyan);
+  font-family: var(--font-mono);
+  font-size: .66rem;
+  letter-spacing: .12em;
+  padding: 9px 0;
+  cursor: pointer;
+  transition: background .2s;
+}
+.codeblock-toggle:hover { background: rgba(0, 240, 255, .06); }
+
+/* ---- Series next-unread button ---- */
+.series-next {
+  display: inline-block;
+  margin: 10px 0 14px;
+  font-family: var(--font-mono);
+  font-size: .7rem;
+  letter-spacing: .12em;
+  color: var(--cyan);
+  border: 1px solid var(--cyan);
+  border-radius: var(--radius);
+  padding: 8px 16px;
+  text-decoration: none;
+  transition: background .2s, box-shadow .2s;
+}
+.series-next:hover { background: rgba(0, 240, 255, .12); box-shadow: 0 0 14px rgba(0, 240, 255, .3); }
+.series-next.series-done { color: var(--purple); border-color: var(--purple); }
+
+/* ---- Activity heatmap (archives) ---- */
+.heatmap {
+  display: grid;
+  grid-template-rows: repeat(7, 12px);
+  grid-auto-flow: column;
+  grid-auto-columns: 12px;
+  gap: 3px;
+  margin: 22px 0 6px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+}
+.heat-cell { width: 12px; height: 12px; border-radius: 2px; background: var(--border); }
+.heat-1 { background: rgba(0, 240, 255, .3); }
+.heat-2 { background: var(--cyan); }
+.heat-3 { background: var(--purple); box-shadow: 0 0 6px rgba(139, 92, 246, .6); }
+
+/* ---- Status cards (homelab services) ---- */
+.status-card {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 18px;
+  margin: 6px 8px 6px 0;
+  text-decoration: none;
+  transition: border-color .2s, box-shadow .2s;
+}
+.status-card:hover { border-color: var(--cyan); box-shadow: 0 0 16px rgba(0, 240, 255, .15); }
+.status-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #2dd4a0;
+  box-shadow: 0 0 8px rgba(45, 212, 160, .7);
+  animation: status-pulse 2s infinite;
+}
+.status-warn .status-dot { background: var(--yellow); box-shadow: 0 0 8px rgba(253, 224, 71, .7); }
+.status-down .status-dot { background: #ff3355; box-shadow: 0 0 8px rgba(255, 51, 85, .7); }
+.status-maintenance .status-dot { background: var(--purple); box-shadow: 0 0 8px rgba(139, 92, 246, .7); animation: none; }
+.status-name { color: var(--text); font-weight: 600; font-size: .92rem; }
+.status-state {
+  font-family: var(--font-mono);
+  font-size: .6rem;
+  letter-spacing: .12em;
+  color: var(--text-dim);
+}
+@keyframes status-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .45; }
+}
+
 /* ---- 404 ---- */
 .not-found {
   text-align: center;

@@ -2,6 +2,14 @@
    Event delegation: one listener covers every block on the page. */
 (function () {
   document.addEventListener('click', function (e) {
+    var tog = e.target.closest('.codeblock-toggle');
+    if (tog) {
+      var cb = tog.closest('.codeblock');
+      if (!cb) return;
+      cb.classList.toggle('collapsed');
+      tog.textContent = cb.classList.contains('collapsed') ? tog.getAttribute('data-show') : tog.getAttribute('data-hide');
+      return;
+    }
     var btn = e.target.closest('.copy-btn');
     if (!btn) return;
     var target = document.getElementById(btn.getAttribute('data-code-id'));

@@ -2,21 +2,39 @@
        lightbox (:target, no JS). Disable with params.lightbox = false.
        Page-bundle resources resolve locally; other paths pass through. */}}
 {{- $src := .Destination }}
+{{- $srcset := "" }}
+{{- $w := "" }}
+{{- $h := "" }}
 {{- if strings.HasPrefix .Destination "http" }}
   {{- $src = .Destination }}
 {{- else }}
   {{- with .Page.Resources.GetMatch .Destination }}
-    {{- $src = .RelPermalink }}
+    {{- if and (eq .ResourceType "image") (not (in (slice "gif" "svg") .MediaType.SubType)) }}
+      {{- $orig := . }}
+      {{- $w = string $orig.Width }}
+      {{- $h = string $orig.Height }}
+      {{- $parts := slice }}
+      {{- range slice 400 800 1200 }}
+      {{- if le . $orig.Width }}
+      {{- $r := $orig.Resize (printf "%dx" .) }}
+      {{- $parts = $parts | append (printf "%s %dw" $r.RelPermalink .) }}
+      {{- end }}
+      {{- end }}
+      {{- $srcset = delimit ($parts | append (printf "%s %dw" $orig.RelPermalink $orig.Width)) ", " }}
+      {{- $src = $orig.RelPermalink }}
+    {{- else }}
+      {{- $src = .RelPermalink }}
+    {{- end }}
   {{- else }}
     {{- $src = .Destination | relURL }}
   {{- end }}
 {{- end }}
 {{- if ne (site.Params.lightbox) false }}
 {{- $id := printf "lb-%s" (md5 .Destination) }}
-<a href="#{{ $id }}" class="lightbox-link"><img src="{{ $src | safeURL }}" alt="{{ .PlainText }}"{{ with .Title }} title="{{ . }}"{{ end }} loading="lazy" /></a>
+<a href="#{{ $id }}" class="lightbox-link"><img src="{{ $src | safeURL }}"{{ with $srcset }} srcset="{{ . }}" sizes="(min-width: 900px) 700px, 100vw"{{ end }}{{ with $w }} width="{{ . }}"{{ end }}{{ with $h }} height="{{ . }}"{{ end }} alt="{{ .PlainText }}"{{ with .Title }} title="{{ . }}"{{ end }} loading="lazy" /></a>
 <a href="#_" class="lightbox" id="{{ $id }}" title="Click to close">
   <img src="{{ $src | safeURL }}" alt="{{ .PlainText }}" />
 </a>
 {{- else }}
-<img src="{{ $src | safeURL }}" alt="{{ .PlainText }}"{{ with .Title }} title="{{ . }}"{{ end }} loading="lazy" />
+<img src="{{ $src | safeURL }}"{{ with $srcset }} srcset="{{ . }}" sizes="(min-width: 900px) 700px, 100vw"{{ end }}{{ with $w }} width="{{ . }}"{{ end }}{{ with $h }} height="{{ . }}"{{ end }} alt="{{ .PlainText }}"{{ with .Title }} title="{{ . }}"{{ end }} loading="lazy" />
 {{- end }}

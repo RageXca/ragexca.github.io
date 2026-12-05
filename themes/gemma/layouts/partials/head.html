@@ -50,7 +50,8 @@
 <script src="{{ "js/tabs.js" | relURL }}" defer></script>
 {{- end }}
 <script src="{{ "js/resume.js" | relURL }}" defer></script>
-{{- if and (eq .Kind "taxonomy") (eq .Data.Singular "series") }}
+<script src="{{ "js/embeds.js" | relURL }}" defer></script>
+{{- if or (and (eq .Kind "taxonomy") (eq .Data.Singular "series")) (and .IsPage .Params.series) }}
 <script src="{{ "js/series.js" | relURL }}" defer></script>
 {{- end }}
 {{- if site.Params.mermaid }}

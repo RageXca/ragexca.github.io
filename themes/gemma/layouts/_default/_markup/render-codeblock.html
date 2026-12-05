@@ -5,11 +5,18 @@
 <pre class="mermaid">{{ .Inner | htmlEscape }}</pre>
 {{- else }}
 {{- $id := printf "code-%s" (printf "%d-%s" .Ordinal (md5 .Inner)) }}
-<div class="codeblock">
+{{- /* long blocks fold by default (params.codeFold = false to disable) */}}
+{{- $lineCount := len (split .Inner "\n") }}
+{{- $fold := false }}
+{{- if and (gt $lineCount 20) (ne (site.Params.codeFold) false) }}{{ $fold = true }}{{ end }}
+<div class="codeblock{{ if $fold }} collapsible collapsed{{ end }}">
   {{- with .Type }}<span class="codeblock-lang">{{ . }}</span>{{ end }}
   {{- if ne (site.Params.copyCode) false }}
   <button type="button" class="copy-btn" data-code-id="{{ $id }}" aria-label="Copy code">COPY</button>
   {{- end }}
   <div class="codeblock-inner" id="{{ $id }}">{{ highlight .Inner .Type .Options }}</div>
+  {{- if $fold }}
+  <button type="button" class="codeblock-toggle" data-show="▸ SHOW ALL · {{ $lineCount }} LINES" data-hide="▾ COLLAPSE">▸ SHOW ALL · {{ $lineCount }} LINES</button>
+  {{- end }}
 </div>
 {{- end }}

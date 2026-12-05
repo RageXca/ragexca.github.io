@@ -1,0 +1,12 @@
+{{- /* Homelab service status card:
+       {{< status "Vaultwarden" "https://vault.example.com" >}}
+       Optional third arg sets the state: up (default) | warn | down | maintenance.
+       Static indicator — pair with your own uptime checks. */}}
+{{- $name := .Get 0 }}
+{{- $url := .Get 1 }}
+{{- $state := .Get 2 | default "up" }}
+<a class="status-card status-{{ $state }}" href="{{ $url | safeURL }}" target="_blank" rel="noopener">
+  <span class="status-dot" aria-hidden="true"></span>
+  <span class="status-name">{{ $name }}</span>
+  <span class="status-state">{{ $state | upper }}</span>
+</a>

@@ -198,6 +198,34 @@ any taxonomy term) renders its body as a banner on the term page.
 series with part count, description, last-updated date and a READ n/m
 progress bar (tracked client-side from your visits).
 
+**Responsive content images** — bundle images render with `srcset`
+(400/800/1200px + original, generated at build) and `sizes`, plus
+intrinsic `width`/`height` (no CLS). GIFs/SVGs pass through unresized.
+
+**YouTube facade** — the `youtube` shortcode renders a thumbnail + play
+button; the iframe loads only on click (nocookie domain). No JS → the
+facade degrades to a plain link to the embed page.
+
+**Code-block collapse** — fenced blocks over 20 lines fold with a
+"SHOW ALL · N LINES" toggle (`params.codeFold = false` to disable).
+
+**Series next-unread** — the series box gains a "NEXT UNREAD →" button
+that jumps to the first part you haven't read (client-tracked); when
+done it flips to "SERIES COMPLETE ✓" linking to `/series/`.
+
+**Activity heatmap** — the archives page opens with a 52-week
+GitHub-style posting grid (tooltip per cell, build-time date).
+
+**Status cards** — homelab service cards with a pulsing status dot:
+
+```markdown
+{{</* status "Vaultwarden" "https://vault.example.com" >}}
+{{</* status "Backup" "https://backup.example.com" "warn" */>}}
+```
+
+States: `up` (green, default) · `warn` (yellow) · `down` (red) ·
+`maintenance` (purple). Static indicator — set it yourself.
+
 **Auto social cards (OG images)** — pages without a cover publish a
 1200×630 neon card (`og-card.svg`) built from the title/category/glyph.
 `og:image` points at the converted `og-card.png`; the theme's CI snippet

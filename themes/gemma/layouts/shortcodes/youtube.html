@@ -1,10 +1,10 @@
-{{- /* Privacy-friendly lazy YouTube embed:
-       {{< youtube "dQw4w9WgXcQ" >}} or {{< youtube "ID" "Video title" >}}
-       Uses the nocookie domain; loads only on interaction-free scroll-in. */}}
+{{- /* Privacy-friendly YouTube facade: renders a thumbnail with a play
+       button; the iframe (nocookie domain) loads only on click. No JS →
+       the facade is a plain link to the embed page.
+       {{< youtube "dQw4w9WgXcQ" >}} or {{< youtube "ID" "Video title" >}} */}}
 {{- $id := .Get 0 }}
 {{- $title := .Get 1 | default "YouTube video" }}
-<div class="video-frame">
-  <iframe src="https://www.youtube-nocookie.com/embed/{{ $id }}"
-    title="{{ $title }}" loading="lazy" allowfullscreen
-    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
-</div>
+<a class="yt-facade" href="https://www.youtube-nocookie.com/embed/{{ $id }}?autoplay=1" data-yt-id="{{ $id }}" aria-label="Play video: {{ $title }}">
+  <img src="https://i.ytimg.com/vi/{{ $id }}/hqdefault.jpg" alt="{{ $title }}" loading="lazy" />
+  <span class="yt-play" aria-hidden="true">▶</span>
+</a>

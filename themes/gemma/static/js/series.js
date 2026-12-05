@@ -2,10 +2,30 @@
    Term cards carry data-posts (JSON array of member hrefs); read state
    comes from localStorage("gemma-read"), maintained by single.html. */
 (function () {
-  var cards = document.querySelectorAll('.series-card[data-posts]');
-  if (!cards.length) return;
   var read = {};
   try { read = JSON.parse(localStorage.getItem('gemma-read') || '{}'); } catch (e) { read = {}; }
+
+  /* next-unread button in the per-post series box */
+  var next = document.querySelector('.series-next[data-posts]');
+  if (next) {
+    var posts;
+    try { posts = JSON.parse(next.getAttribute('data-posts')); } catch (e) { posts = []; }
+    var here = next.getAttribute('data-here');
+    var target = null;
+    for (var i = 0; i < (posts || []).length; i++) {
+      if (posts[i] !== here && !read[posts[i]]) { target = posts[i]; break; }
+    }
+    if (target) {
+      next.href = target;
+    } else {
+      next.textContent = 'SERIES COMPLETE ✓';
+      next.classList.add('series-done');
+      next.href = next.getAttribute('data-index') || '#';
+    }
+  }
+
+  var cards = document.querySelectorAll('.series-card[data-posts]');
+  if (!cards.length) return;
   cards.forEach(function (card) {
     var posts;
     try { posts = JSON.parse(card.getAttribute('data-posts')); } catch (e) { return; }

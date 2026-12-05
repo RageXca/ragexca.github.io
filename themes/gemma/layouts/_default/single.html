@@ -113,6 +113,9 @@
       {{- $posts := .Pages.ByDate }}
       <div class="series-box">
         <div class="series-title">SERIES · {{ .Title | default $seriesName }}</div>
+        {{- $postHrefs := slice }}
+        {{- range $posts }}{{ $postHrefs = $postHrefs | append .RelPermalink }}{{ end }}
+        <a class="series-next" href="#" data-posts="{{ $postHrefs | jsonify }}" data-here="{{ $.RelPermalink }}" data-index="{{ .RelPermalink }}">NEXT UNREAD →</a>
         <ol class="series-list">
           {{- range $posts }}
           <li{{ if eq .Permalink $.Permalink }} class="series-current"{{ end }}>

@@ -46,3 +46,56 @@ Mermaid blocks need `params.mermaid = true` (loads mermaid.js from CDN).
 ## Video embed
 
 {{< youtube "dQw4w9WgXcQ" "Demo embed" >}}
+
+## Service status
+
+{{< status "Hugo Pages" "https://ragex.ca" >}}
+{{< status "Reverse Proxy" "https://proxy.example.com" "up" >}}
+{{< status "Offsite Backup" "https://backup.example.com" "warn" >}}
+
+## Long config (folded)
+
+```yaml
+# a long compose file — folds above 20 lines
+services:
+  proxy:
+    image: nginx:alpine
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./conf:/etc/nginx/conf.d
+      - ./certs:/etc/nginx/certs
+    restart: unless-stopped
+  app:
+    image: ghcr.io/example/app:latest
+    environment:
+      - DATABASE_URL=postgres://db:5432/app
+      - REDIS_URL=redis://cache:6379
+      - SESSION_TTL=86400
+      - LOG_LEVEL=info
+    depends_on:
+      - db
+      - cache
+    deploy:
+      replicas: 2
+      resources:
+        limits:
+          cpus: "1.5"
+          memory: 512M
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+  db:
+    image: postgres:16
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    environment:
+      POSTGRES_PASSWORD: change-me
+    restart: unless-stopped
+  cache:
+    image: redis:7-alpine
+    restart: unless-stopped
+volumes:
+  db-data:
+```
