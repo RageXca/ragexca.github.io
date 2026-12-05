@@ -49,6 +49,10 @@
 {{- if ne (site.Params.tabs) false }}
 <script src="{{ "js/tabs.js" | relURL }}" defer></script>
 {{- end }}
+<script src="{{ "js/resume.js" | relURL }}" defer></script>
+{{- if and (eq .Kind "taxonomy") (eq .Data.Singular "series") }}
+<script src="{{ "js/series.js" | relURL }}" defer></script>
+{{- end }}
 {{- if site.Params.mermaid }}
 <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js" defer></script>
 <script>document.addEventListener('DOMContentLoaded',function(){if(window.mermaid){mermaid.initialize({startOnLoad:true,theme:'dark'});}});</script>

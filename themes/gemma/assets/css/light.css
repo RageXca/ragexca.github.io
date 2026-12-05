@@ -50,6 +50,12 @@
   background: rgba(235, 238, 248, .95);
 }
 
+/* spoiler + mobile menu + ticker in light mode */
+[data-theme="light"] .spoiler { background: #b9c2d8; }
+[data-theme="light"] .spoiler:hover, [data-theme="light"] .spoiler:focus { background: rgba(0, 176, 220, .15); }
+[data-theme="light"] .nav-mobile { background: rgba(245, 247, 252, .97); }
+[data-theme="light"] .footer-ticker { background: rgba(0, 176, 220, .05); }
+
 /* sticky nav backdrop */
 [data-theme="light"] .nav {
   background: rgba(255, 255, 255, .86);

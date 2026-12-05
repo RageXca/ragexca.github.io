@@ -1,7 +1,7 @@
 {{ define "main" }}
 {{- if ne (site.Params.readProgress) false }}
 <div class="read-progress" id="read-progress"></div>
-<script>(function(){var b=document.getElementById('read-progress');if(!b)return;function u(){var h=document.documentElement,max=h.scrollHeight-h.clientHeight;if(max<=0)return;b.style.width=((h.scrollTop||document.body.scrollTop)/max*100)+'%';}window.addEventListener('scroll',u,{passive:true});window.addEventListener('resize',u);u();})();</script>
+<script>(function(){var b=document.getElementById('read-progress');if(!b)return;var last=0;function u(){var h=document.documentElement,max=h.scrollHeight-h.clientHeight;if(max<=0)return;var pct=(h.scrollTop||document.body.scrollTop)/max*100;b.style.width=pct+'%';var now=Date.now();if(window.scrollY>300&&now-last>2000){last=now;try{var r=JSON.parse(localStorage.getItem('gemma-last')||'{}');if(r.h!==location.pathname||r.p<pct){localStorage.setItem('gemma-last',JSON.stringify({h:location.pathname,t:document.title,p:pct}));}var rd=JSON.parse(localStorage.getItem('gemma-read')||'{}');if(!rd[location.pathname]){if(window.scrollY>h.clientHeight){rd[location.pathname]=1;var ks=Object.keys(rd);if(ks.length>500){delete rd[ks[0]];}localStorage.setItem('gemma-read',JSON.stringify(rd));}}}catch(e){}}}window.addEventListener('scroll',u,{passive:true});window.addEventListener('resize',u);u();})();</script>
 {{- end }}
 <div class="post-hero">
   <div class="container">
@@ -77,6 +77,26 @@
           {{- end }}
         </div>
       </div>
+      {{- end }}
+
+      {{- /* wiki backlinks (docs pages): other pages referencing this one */}}
+      {{- if eq .Section "docs" }}
+      {{- $backlinks := slice }}
+      {{- range site.RegularPages }}
+      {{- if and (ne .Permalink $.Permalink) (findRE .RelPermalink .RawContent) }}
+      {{- $backlinks = $backlinks | append . }}
+      {{- end }}
+      {{- end }}
+      {{- with $backlinks }}
+      <div class="backlinks-box">
+        <div class="backlinks-title">LINKED FROM · {{ len $backlinks }}</div>
+        <ul>
+          {{- range . }}
+          <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+          {{- end }}
+        </ul>
+      </div>
+      {{- end }}
       {{- end }}
 
       {{- with .Params.series }}

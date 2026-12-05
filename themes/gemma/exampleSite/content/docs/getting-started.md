@@ -12,3 +12,5 @@ art = 1
 Install Hugo extended, clone the repository, and run the dev server.
 
 {{< callout tip >}}Use `hugo server -D` to include drafts while writing.{{< /callout >}}
+
+Next: [Deploying to Production](/docs/deploying/) — or check the [Network Map](/docs/network-map/) first.

@@ -166,6 +166,46 @@ in its frontmatter.
 "▾ CONTENTS" panel appears at the top of the post, listing the same
 heading anchors.
 
+**`spoiler`** — blur-until-reveal box, pure CSS (hover, tap or keyboard
+focus):
+
+```markdown
+{{</* spoiler >}}The culprit was the butler.{{</* /spoiler */>}}
+```
+
+**`rating`** — neon star rating for reviews; second arg = label:
+
+```markdown
+{{</* rating 4.5 >}}
+{{</* rating 3 "Good, not essential" */>}}
+```
+
+**Mobile hamburger nav** — below 640px the nav links collapse into a
+burger; the slide-down panel lists the same menu entries (or the
+auto-built nav fallback), closes on link tap or `esc`.
+
+**Resume transmission** — the home page shows a "RESUME TRANSMISSION"
+chip linking to the last post you were reading (localStorage; dismiss ×
+clears it).
+
+**Wiki backlinks** — docs pages automatically list "LINKED FROM · N"
+with every other page whose markdown links to them.
+
+**Term page content** — a `_index.md` inside `content/tags/<tag>/` (or
+any taxonomy term) renders its body as a banner on the term page.
+
+**Series index** — `/series/` gets a dedicated landing: one card per
+series with part count, description, last-updated date and a READ n/m
+progress bar (tracked client-side from your visits).
+
+**Auto social cards (OG images)** — pages without a cover publish a
+1200×630 neon card (`og-card.svg`) built from the title/category/glyph.
+`og:image` points at the converted `og-card.png`; the theme's CI snippet
+converts SVG → PNG with librsvg (install `librsvg2-bin`, fetch the
+Orbitron TTF, `rsvg-convert` loop — see the exampleSite-ready workflow in
+the ragexca.github.io repo). Disable with `ogCards = false`; cover
+images always win over generated cards.
+
 ---
 
 ## Built-in automation

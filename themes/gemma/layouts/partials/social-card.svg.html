@@ -1,0 +1,62 @@
+{{- /* 1200×630 neon social card for a page. Published as og-card.svg
+       next to the page; the CI workflow converts it to og-card.png for
+       scrapers (SVG is not supported by og:image consumers). */}}
+{{- $title := .Title }}
+{{- if .IsHome }}{{ $title = site.Title | default "R.A.G.E.X." }}{{ end }}
+{{- $cat := "" }}
+{{- with .Params.categories }}{{ $cat = index . 0 }}{{ end }}
+{{- with .Params.series }}{{ if not $cat }}{{ $cat = printf "SERIES · %s" (index (cond (reflect.IsSlice .) . (slice .)) 0) }}{{ end }}{{ end }}
+{{- $glyph := .Params.glyph | default "◈ ◉ ◇" }}
+{{- $brand := partial "brand.html" . }}
+{{- /* word-wrap the title into ≤3 lines of ~30 chars */}}
+{{- $words := split $title " " }}
+{{- $lines := slice }}
+{{- $cur := "" }}
+{{- range $words }}
+{{- $test := trim (printf "%s %s" $cur .) " " }}
+{{- if and $cur (gt (len $test) 30) (lt (len $lines) 2) }}
+{{- $lines = append $cur $lines }}{{ $cur = . }}
+{{- else }}
+{{- $cur = $test }}
+{{- end }}
+{{- end }}
+{{- $lines = append $cur $lines }}
+{{- $lastIdx := sub (len $lines) 1 }}
+{{- $lastLine := index $lines $lastIdx }}
+{{- if gt (len $lastLine) 42 }}
+{{- $lines = append (truncate 42 $lastLine) (first $lastIdx $lines) }}
+{{- end }}
+{{- $n := len $lines }}{{ if gt $n 3 }}{{ $n = 3 }}{{ end }}
+{{- $fs := 64 }}{{ if gt $n 2 }}{{ $fs = 52 }}{{ end }}
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bar" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#00f0ff"/><stop offset=".5" stop-color="#8b5cf6"/><stop offset="1" stop-color="#f43f8e"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".25" cy=".2" r=".8">
+      <stop offset="0" stop-color="#00f0ff" stop-opacity=".14"/><stop offset="1" stop-color="#00f0ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx=".9" cy=".95" r=".7">
+      <stop offset="0" stop-color="#8b5cf6" stop-opacity=".12"/><stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="2" fill="#ffffff" opacity=".02"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="#05070f"/>
+  <rect width="1200" height="630" fill="url(#scan)"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <rect width="1200" height="630" fill="url(#glow2)"/>
+  <rect width="1200" height="6" fill="url(#bar)"/>
+  <rect y="624" width="1200" height="6" fill="url(#bar)" opacity=".55"/>
+  {{- with $cat }}
+  <text x="80" y="150" font-family="'JetBrains Mono','DejaVu Sans Mono',monospace" font-size="26" letter-spacing="6" fill="#00f0ff">{{ upper . }}</text>
+  {{- end }}
+  {{- $y := 240 }}{{ if not $cat }}{{ $y = 210 }}{{ end }}
+  {{- range $i, $line := $lines }}
+  <text x="80" y="{{ add $y (mul $i $fs) }}" font-family="'Orbitron','DejaVu Sans',sans-serif" font-weight="700" font-size="{{ $fs }}" fill="#eef2ff">{{ $line }}</text>
+  {{- end }}
+  <text x="80" y="520" font-family="'Orbitron','DejaVu Sans',sans-serif" font-size="30" fill="#8b5cf6" opacity=".9">{{ $glyph }}</text>
+  <text x="80" y="580" font-family="'Orbitron','DejaVu Sans',sans-serif" font-size="26" font-weight="700" fill="#eef2ff">{{ $brand.text }}<tspan fill="#00f0ff">{{ $brand.accent }}</tspan></text>
+  <text x="1120" y="580" text-anchor="end" font-family="'JetBrains Mono','DejaVu Sans Mono',monospace" font-size="20" fill="#5a6b8c">{{ (printf "%s" (strings.TrimPrefix "/" .RelPermalink)) }}</text>
+</svg>

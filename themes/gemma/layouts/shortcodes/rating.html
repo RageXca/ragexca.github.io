@@ -1,0 +1,10 @@
+{{- /* Neon star rating: {{< rating 4.5 >}} or {{< rating 4 "Great game" >}}
+       Renders ◈ for earned stars, ◇ for the rest, plus the numeric score. */}}
+{{- $r := 0 }}{{ with .Get 0 }}{{ $r = . }}{{ end }}
+{{- $label := .Get 1 | default "" }}
+{{- $score := printf "%.1f" $r }}
+<span class="rating">
+  <span class="rating-stars" aria-hidden="true">{{ range seq 1 5 }}{{ if le . $r }}◈{{ else }}◇{{ end }}{{ end }}</span>
+  <span class="rating-num">{{ $score }}/5</span>
+  {{- with $label }}<span class="rating-label">{{ . }}</span>{{ end }}
+</span>

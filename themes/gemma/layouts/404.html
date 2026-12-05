@@ -2,6 +2,11 @@
 <div class="not-found">
   <div class="error-code">404</div>
   <p class="error-sub">{{ site.Params.notFoundText | default "Signal lost — this page drifted out of the grid." }}</p>
-  <a href="{{ site.Home.RelPermalink }}" class="btn btn-primary">Return to Base</a>
+  <div class="not-found-actions">
+    {{- if site.Params.search }}
+    <button type="button" class="btn btn-primary" data-search-open>Open Search · Ctrl+K</button>
+    {{- end }}
+    <a href="{{ site.Home.RelPermalink }}" class="btn btn-primary btn-ghost">Return to Base</a>
+  </div>
 </div>
 {{ end }}

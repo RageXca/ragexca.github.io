@@ -12,7 +12,16 @@
 {{- else if $cover.url }}
   {{- $img = $cover.url | absURL }}
 {{- end }}
-{{- if not $img }}{{ with site.Params.og_image }}{{ $img = . | absURL }}{{ end }}{{ end }}
+{{- /* Neon social card: publish og-card.svg next to the page; CI converts
+       it to og-card.png (scrapers don't take SVG). Disable with
+       params.ogCards = false. PNG wins over summary card only when a
+       cover or og_image isn't already set. */}}
+{{- if and (ne (site.Params.ogCards) false) (not $img) }}
+{{- $svg := partial "social-card.svg.html" . }}
+{{- $res := resources.FromString (printf "%sog-card.svg" .RelPermalink) $svg }}
+{{- $_ := $res.Publish }}
+{{- $img = ($res.Permalink | replaceRE "\\.svg$" ".png") }}
+{{- else if not $img }}{{ with site.Params.og_image }}{{ $img = . | absURL }}{{ end }}{{ end }}
 
 <meta property="og:site_name" content="{{ site.Title | default $brand.text }}" />
 <meta property="og:title" content="{{ $title }}" />

@@ -1,0 +1,40 @@
+{{ define "main" }}
+<div class="page-header">
+  <div class="container">
+    <div class="docs-eyebrow">// SERIES INDEX</div>
+    <h1 class="page-title"><span class="gradient-text">{{ .Title }}</span></h1>
+    {{- with .Params.listSub | default .Description }}
+    <p class="page-sub">{{ . }}</p>
+    {{- end }}
+    {{- with .Content }}
+    <div class="page-header-content">{{ . }}</div>
+    {{- end }}
+  </div>
+</div>
+
+<div class="container">
+  <div class="series-index">
+    {{- range .Pages.ByWeight }}
+    {{- $hrefs := slice }}
+    {{- range .Pages }}{{ $hrefs = $hrefs | append .RelPermalink }}{{ end }}
+    {{- $latest := "" }}
+    {{- range first 1 (.Pages.ByDate.Reverse) }}{{ $latest = .Date.Format "Jan 2, 2006" }}{{ end }}
+    <a href="{{ .RelPermalink }}" class="series-card" data-posts="{{ $hrefs | jsonify }}">
+      <div class="series-card-head">
+        <span class="series-card-icon">◈</span>
+        <span class="series-card-title">{{ .Title }}</span>
+        <span class="series-card-count">{{ len .Pages }} {{ if eq (len .Pages) 1 }}part{{ else }}parts{{ end }}</span>
+      </div>
+      {{- with .Description }}
+      <p class="series-card-desc">{{ . }}</p>
+      {{- end }}
+      <div class="series-progress">
+        <div class="series-progress-track"><div class="series-progress-bar"></div></div>
+        <span class="series-progress-label">0/{{ len .Pages }} READ</span>
+      </div>
+      {{- with $latest }}<div class="series-card-last">last updated {{ . }}</div>{{ end }}
+    </a>
+    {{- end }}
+  </div>
+</div>
+{{ end }}

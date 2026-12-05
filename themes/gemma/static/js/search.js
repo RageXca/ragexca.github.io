@@ -59,6 +59,9 @@
   function close() { overlay.classList.remove('open'); input.value = ''; render([], ''); }
 
   if (btn) btn.addEventListener('click', open);
+  document.querySelectorAll('[data-search-open]').forEach(function (b) {
+    b.addEventListener('click', open);
+  });
   overlay.addEventListener('click', function (e) { if (e.target === overlay) close(); });
   document.addEventListener('keydown', function (e) {
     if ((e.ctrlKey || e.metaKey) && (e.key === 'k' || e.key === 'K')) {

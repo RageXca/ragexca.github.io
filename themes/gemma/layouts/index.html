@@ -2,6 +2,15 @@
 {{ partial "hero.html" . }}
 {{ partial "ticker.html" . }}
 
+{{/* ---- RESUME TRANSMISSION: last post you were reading (localStorage) ---- */}}
+<div class="container">
+  <div class="resume-slot" id="resume-slot" hidden>
+    <span class="resume-label">◈ RESUME TRANSMISSION</span>
+    <a href="#" class="resume-link" id="resume-link"></a>
+    <button type="button" class="resume-dismiss" id="resume-dismiss" aria-label="Dismiss">×</button>
+  </div>
+</div>
+
 {{/* ---- FEATURED POSTS: newest post large, next 3 stacked ---- */}}
 <section class="section">
   <div class="container">

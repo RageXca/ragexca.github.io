@@ -9,6 +9,9 @@
     {{- with .Params.listSub | default .Description }}
     <p class="page-sub">{{ . }}</p>
     {{- end }}
+    {{- with .Content }}
+    <div class="page-header-content">{{ . }}</div>
+    {{- end }}
   </div>
 </div>
 

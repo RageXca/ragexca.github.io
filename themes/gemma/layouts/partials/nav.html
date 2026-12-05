@@ -62,5 +62,55 @@
     </div>
     {{- end }}
     {{- end }}
+
+    <button type="button" class="nav-burger" id="nav-burger" aria-label="Menu" aria-expanded="false" aria-controls="nav-mobile">
+      <span></span><span></span><span></span>
+    </button>
   </div>
+
+  {{- /* mobile slide-down menu (visible below 640px) */}}
+  <div class="nav-mobile" id="nav-mobile">
+    <ul>
+      {{- $page := . }}
+      {{- if site.Menus.main }}
+      {{- range site.Menus.main }}
+      <li><a href="{{ .URL }}" class="nav-mobile-link{{ if $page.IsMenuCurrent "main" . }} active{{ end }}">{{ .Name }}</a></li>
+      {{- end }}
+      {{- else }}
+      <li><a href="{{ site.Home.RelPermalink }}" class="nav-mobile-link{{ if $page.IsHome }} active{{ end }}">Home</a></li>
+      {{- range site.Sections.ByWeight.ByTitle }}
+      <li><a href="{{ .RelPermalink }}" class="nav-mobile-link{{ if $page.IsDescendant . }} active{{ end }}">{{ .Title | default (.Section | humanize | title) }}</a></li>
+      {{- end }}
+      {{- with site.GetPage "/about" }}
+      <li><a href="{{ .RelPermalink }}" class="nav-mobile-link">{{ .Title }}</a></li>
+      {{- end }}
+      {{- end }}
+    </ul>
+  </div>
+  <script>
+  (function () {
+    var burger = document.getElementById('nav-burger');
+    var panel = document.getElementById('nav-mobile');
+    if (!burger || !panel) return;
+    burger.addEventListener('click', function () {
+      var open = panel.classList.toggle('open');
+      burger.classList.toggle('open', open);
+      burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    panel.addEventListener('click', function (e) {
+      if (e.target.closest('a')) {
+        panel.classList.remove('open');
+        burger.classList.remove('open');
+        burger.setAttribute('aria-expanded', 'false');
+      }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && panel.classList.contains('open')) {
+        panel.classList.remove('open');
+        burger.classList.remove('open');
+        burger.setAttribute('aria-expanded', 'false');
+      }
+    });
+  })();
+  </script>
 </nav>
