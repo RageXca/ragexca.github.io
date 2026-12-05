@@ -1,0 +1,37 @@
+{{ define "main" }}
+<div class="docs-hero">
+  <div class="container">
+    {{- if ne (site.Params.breadcrumbs) false }}
+    {{- partial "breadcrumb.html" . }}
+    {{- end }}
+    <div class="docs-eyebrow">// KNOWLEDGE BASE</div>
+    <h1 class="docs-title">{{ .Title }}</h1>
+    {{- with .Description }}
+    <p class="docs-desc">{{ . }}</p>
+    {{- end }}
+    {{- with .Content }}
+    <div class="docs-desc docs-content">{{ . }}</div>
+    {{- end }}
+  </div>
+</div>
+
+<div class="container">
+  <div class="docs-layout">
+    <div class="docs-grid">
+      {{- /* grouped knowledge base: subsections first, then loose pages */}}
+      {{- range .Sections }}
+      <h2 class="docs-group">{{ .Title }}</h2>
+      {{- range .Pages.ByWeight }}
+      {{- partial "post-card.html" (dict "p" . "variant" "horiz" "showExcerpt" true "showAuthor" false) }}
+      {{- end }}
+      {{- end }}
+      {{- range .Pages.ByWeight }}
+      {{- if .IsPage }}
+      {{- partial "post-card.html" (dict "p" . "variant" "horiz" "showExcerpt" true "showAuthor" false) }}
+      {{- end }}
+      {{- end }}
+    </div>
+    {{- partial "sidebar/blog.html" . }}
+  </div>
+</div>
+{{ end }}

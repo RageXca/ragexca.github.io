@@ -137,6 +137,35 @@ mermaid.js from CDN (the only external script in the theme; everything
 else is vendored). Blocks still degrade to plain preformatted text with
 the flag off.
 
+**`youtube`** — privacy-friendly lazy embed (nocookie domain, neon frame):
+
+```markdown
+{{</* youtube "VIDEO_ID" >}}          or with a title:
+{{</* youtube "VIDEO_ID" "My video title" */>}}
+```
+
+**Docs knowledge-base layout** — automatic: a section named `docs`
+renders with the `// KNOWLEDGE BASE` hero, subsection group headers and
+the standard card grid (no frontmatter needed — don't set `layout:` on
+`docs/_index.md`). Section `description` + body content render in the hero.
+
+**Footer ticker** — a neon marquee strip above the footer, on by default
+with flavor lines. Override the items or disable:
+
+```toml
+[params.footer]
+  ticker = ["◈ LINE ONE", "◉ LINE TWO"]   # or ticker = false to disable
+```
+
+**SEO extras** — the theme ships `robots.txt` (Allow all + sitemap
+pointer) and a `sitemap.xml` template (home 1.0 / sections 0.8 / pages
+0.6, lastmod from gitInfo). Exclude a page with `sitemapExclude = true`
+in its frontmatter.
+
+**Mobile TOC** — below 1024px (where the sidebar hides) a collapsible
+"▾ CONTENTS" panel appears at the top of the post, listing the same
+heading anchors.
+
 ---
 
 ## Built-in automation

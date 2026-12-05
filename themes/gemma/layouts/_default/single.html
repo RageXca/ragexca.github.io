@@ -50,7 +50,21 @@
       </div>
       {{- end }}
 
-      <div class="post-content">
+      {{- /* mobile-only collapsible TOC (sidebar is hidden below 1024px) */}}
+    {{- if ne (site.Params.toc) false }}
+    {{- with .Fragments.Identifiers }}
+    <details class="toc-mobile">
+      <summary>▾ CONTENTS</summary>
+      <ul class="toc-list">
+        {{- range . }}
+        <li><a href="#{{ . }}">{{ . | humanize | title }}</a></li>
+        {{- end }}
+      </ul>
+    </details>
+    {{- end }}
+    {{- end }}
+
+    <div class="post-content">
         {{ .Content }}
       </div>
 

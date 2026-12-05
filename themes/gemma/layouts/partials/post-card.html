@@ -25,6 +25,7 @@
       <span class="card-author">by {{ $p.Params.author | default site.Params.authorName }}</span>
       {{- end }}
       <span class="card-date">{{ $p.Date.Format "January 2, 2006" }}</span>
+      <span class="card-read">{{ $p.ReadingTime }} MIN</span>
     </div>
     <h3 class="card-title"><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h3>
     {{- if .showExcerpt }}

@@ -42,3 +42,7 @@ graph LR
 ```
 
 Mermaid blocks need `params.mermaid = true` (loads mermaid.js from CDN).
+
+## Video embed
+
+{{< youtube "dQw4w9WgXcQ" "Demo embed" >}}

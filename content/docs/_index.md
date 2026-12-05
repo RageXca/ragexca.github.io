@@ -1,5 +1,6 @@
 ---
-layout: single
+title: "Documentation"
+description: "Guides, references and runbooks for the homelab."
 draft: false
 ---
 

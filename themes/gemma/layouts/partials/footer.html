@@ -1,3 +1,19 @@
+{{- /* Neon ticker strip above the footer; items: footer.ticker list,
+       or default flavor lines. Disable with footer.ticker = false. */}}
+{{- $tickItems := slice }}
+{{- if isset (site.Params.footer | default dict) "ticker" }}
+{{- if ne (site.Params.footer.ticker) false }}{{ $tickItems = site.Params.footer.ticker }}{{ end }}
+{{- else }}
+{{- $tickItems = slice "◈ SIGNAL ACTIVE" "◉ ALL SYSTEMS NOMINAL" "◇ UPLINK STABLE" "◎ TRANSMISSION LOGGED" }}
+{{- end }}
+{{- if gt (len $tickItems) 0 }}
+<div class="footer-ticker" aria-hidden="true">
+  <div class="footer-ticker-track">
+    {{- range $tickItems }}<span class="footer-ticker-item">{{ . }}</span>{{ end }}
+    {{- range $tickItems }}<span class="footer-ticker-item">{{ . }}</span>{{ end }}
+  </div>
+</div>
+{{- end }}
 <footer class="footer">
   <div class="container">
     {{- $brand := partial "brand.html" . }}

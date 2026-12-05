@@ -44,7 +44,7 @@ Everything site-specific lives in `[params]`:
 | `categories` | Ordered list of `{ name, icon, color, desc }` — drives the home strip, the terms page, and all badge colors. Counts are computed from content |
 | `sidebar.recentTitle`, `sidebarAbout` | Blog sidebar widgets |
 | `newsletter` | `{ on, title, accent, sub, placeholder, button }` |
-| `footer` | `tagline`, `columns[]`, `copyright`, `buildLabel` — unset, the footer auto-builds a Navigate column from your menus + `© year site.Title` |
+| `footer` | `tagline`, `columns[]`, `copyright`, `buildLabel`, `ticker[]` — unset, the footer auto-builds a Navigate column from your menus + `© year site.Title`; `ticker` overrides/disables the neon marquee strip |
 | `authorName`, `modelVersion` | Post byline + "Model ver." spec row |
 | `googleFontsURL` | Override the default Google Fonts (Orbitron/Rajdhani/JetBrains Mono/Inter) |
 | `fonts` | Set to `"local"` to self-host the vendored latin woff2 fonts (no external requests) |
