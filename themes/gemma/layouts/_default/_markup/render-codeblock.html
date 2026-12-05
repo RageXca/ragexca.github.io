@@ -1,5 +1,9 @@
 {{- /* Fenced code block: adds a copy button (see static/js/copy.js).
        Disable with params.copyCode = false. */}}
+{{- if eq .Type "mermaid" }}
+{{- /* Diagram block — needs params.mermaid = true (loads mermaid.js from CDN). */}}
+<pre class="mermaid">{{ .Inner | htmlEscape }}</pre>
+{{- else }}
 {{- $id := printf "code-%s" (printf "%d-%s" .Ordinal (md5 .Inner)) }}
 <div class="codeblock">
   {{- with .Type }}<span class="codeblock-lang">{{ . }}</span>{{ end }}
@@ -8,3 +12,4 @@
   {{- end }}
   <div class="codeblock-inner" id="{{ $id }}">{{ highlight .Inner .Type .Options }}</div>
 </div>
+{{- end }}

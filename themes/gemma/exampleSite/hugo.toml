@@ -60,6 +60,9 @@ enableRobotsTXT = true
   # Client-side search (fuzzy, over /index.json) — needs [outputs] home = ["HTML","JSON"]
   search = true
 
+  # Mermaid diagrams in ```mermaid code blocks (loads mermaid.js from CDN)
+  mermaid = true
+
   # Dark/light toggle in the nav (preference persists in localStorage)
   themeToggle = true
   modelVersion = "v2.4.0"

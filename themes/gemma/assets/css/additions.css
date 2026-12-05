@@ -594,6 +594,99 @@ img.post-img-banner {
   transform: translateY(-2px);
 }
 
+/* ---- Callout boxes ---- */
+.callout {
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--cyan);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: 14px 18px;
+  margin: 24px 0;
+}
+.callout-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.callout-icon { color: var(--cyan); font-size: .95rem; }
+.callout-label {
+  font-family: var(--font-mono);
+  font-size: .68rem;
+  letter-spacing: .14em;
+  color: var(--cyan);
+}
+.callout-body { color: var(--text-muted); font-size: .92rem; }
+.callout-body p { margin: 4px 0; }
+.callout-tip { border-left-color: var(--yellow); }
+.callout-tip .callout-icon, .callout-tip .callout-label { color: var(--yellow); }
+.callout-warn { border-left-color: var(--pink); }
+.callout-warn .callout-icon, .callout-warn .callout-label { color: var(--pink); }
+.callout-danger { border-left-color: #ff3355; }
+.callout-danger .callout-icon, .callout-danger .callout-label { color: #ff3355; }
+.callout-note { border-left-color: var(--text-dim); }
+.callout-note .callout-icon, .callout-note .callout-label { color: var(--text-muted); }
+
+/* ---- Tabs ---- */
+.tabs { margin: 24px 0; }
+.tabs-bar {
+  display: flex;
+  gap: 4px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: -1px;
+}
+.tabs-btn {
+  font-family: var(--font-mono);
+  font-size: .7rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  background: transparent;
+  border: 1px solid transparent;
+  border-bottom: none;
+  border-radius: var(--radius) var(--radius) 0 0;
+  padding: 8px 16px;
+  cursor: pointer;
+  transition: color .2s, border-color .2s;
+}
+.tabs-btn:hover { color: var(--cyan); }
+.tabs-btn.active {
+  color: var(--cyan);
+  background: var(--surface);
+  border-color: var(--border);
+}
+.tabs.js .tab-panel { display: none; }
+.tabs.js .tab-panel.active { display: block; }
+.tab-panel {
+  border: 1px solid var(--border);
+  border-radius: 0 0 var(--radius) var(--radius);
+  border-top: none;
+  background: var(--surface);
+  padding: 16px 20px;
+}
+.tab-panel > :first-child { margin-top: 0; }
+.tab-panel > :last-child { margin-bottom: 0; }
+
+/* ---- Mermaid diagrams ---- */
+.mermaid {
+  display: flex;
+  justify-content: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin: 24px 0;
+  overflow-x: auto;
+}
+
+/* ---- Search match highlight ---- */
+mark {
+  background: rgba(0, 240, 255, .22);
+  color: var(--cyan);
+  border-radius: 2px;
+  padding: 0 2px;
+}
+
 /* ---- 404 ---- */
 .not-found {
   text-align: center;

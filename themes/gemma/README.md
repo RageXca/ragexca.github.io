@@ -15,7 +15,9 @@ git submodule add https://example.com/gemma-theme.git themes/gemma
 ```
 
 Then set `theme = "gemma"` in your `hugo.toml`. Start from
-`exampleSite/hugo.toml` — it documents every param.
+`exampleSite/hugo.toml` — it documents every param. Tested on Hugo
+0.128.0 and 0.171.0 extended. Posts embedding raw HTML need
+`[markup.goldmark.renderer] unsafe = true` (see `FEATURES.md`).
 
 ## Run the demo
 

@@ -1,8 +1,10 @@
 # Gemma Theme — Feature Summary & Documentation
 
 Cyberpunk NEURALWAVE design system as a reusable Hugo theme.
-Verified on Hugo **0.128.0 extended** (CI pin) and current Hugo; no Sass
-required, zero CDN dependencies — every script and font is vendored.
+Verified on Hugo **0.128.0 extended** and **0.171.0 extended** (the CI pin
+as of this writing — the current latest release); declares
+`min_version = 0.112.0`. No Sass required, zero CDN dependencies — every
+script and font is vendored.
 
 ```
 Copy `themes/gemma/` into your site and set `theme = "gemma"`.
@@ -32,6 +34,8 @@ No config edits required: the theme falls back to Poison-style params
 | `backTop` | `true` | Floating ◈ back-to-top button, appears after ~1.5 screens of scroll |
 | `lightbox` | `true` | Pure-CSS `:target` image zoom overlay — no JS. Click image to open, click anywhere to close |
 | `og_image` | — | Fallback share image for posts without a cover |
+| `mermaid` | `false` | Render ```mermaid fenced blocks as diagrams (loads mermaid.js from CDN) |
+| `tabs` | `true` | Tabbed-panel shortcode support; set `false` to skip loading `js/tabs.js` |
 | `twitter` | — | X handle → `twitter:site` meta (e.g. `twitter = "ragexca"`) |
 | `notFoundText` | default | 404 page message |
 
@@ -107,6 +111,32 @@ arguments are image paths (page-bundle resources or remote URLs):
 {{</* gallery "screenshots/01.jpg" "screenshots/02.jpg" "https://example.com/x.jpg" */>}}
 ```
 
+**`callout`** — accent-boxed notice for docs/guides. Types: `info`
+(cyan), `tip` (yellow), `warn` (pink), `danger` (red), `note` (muted);
+second argument overrides the label:
+
+```markdown
+{{</* callout warn >}}Double-check the firewall rules first.{{</* /callout */>}}
+{{</* callout danger "Read this" >}}Irreversible operation ahead.{{</* /callout */>}}
+```
+
+**`tabs` + `tab`** — tabbed panels for OS-specific or alternate steps.
+The button bar is built by `js/tabs.js` (degrades to stacked panels
+without JS):
+
+```markdown
+{{</* tabs >}}
+  {{</* tab "Linux" >}}`apt install hugo`{{</* /tab */>}}
+  {{</* tab "Windows" >}}`winget install Hugo.Hugo.Extended`{{</* /tab */>}}
+{{</* /tabs */>}}
+```
+
+**Mermaid diagrams** — any ```mermaid fenced block renders as a diagram
+(graph, sequence, flowchart…). Opt-in: `params.mermaid = true` loads
+mermaid.js from CDN (the only external script in the theme; everything
+else is vendored). Blocks still degrade to plain preformatted text with
+the flag off.
+
 ---
 
 ## Built-in automation
@@ -137,6 +167,8 @@ arguments are image paths (page-bundle resources or remote URLs):
 | `js/theme.js` | Dark/light toggle + persistence | `params.themeToggle` |
 | `js/toc.js` | TOC scroll-spy (`.toc-active` highlight) | TOC rendered |
 | `js/copy.js` | Code-block copy buttons (event delegation) | default; `copyCode = false` to disable |
+| `js/tabs.js` | Builds the button bar for `tabs`/`tab` shortcode panels | default; `tabs = false` to disable |
+| mermaid.js (CDN) | Renders ```mermaid blocks — the only external script | `params.mermaid = true` |
 
 Progress bar, back-to-top and the lightbox are inline/CSS — zero extra
 requests.
@@ -152,9 +184,10 @@ Enable with `fonts = "local"`; otherwise the Google Fonts URL loads
 
 ```toml
 baseURL = "https://example.org/"
+locale = "en-US"          # languageCode is deprecated since Hugo 0.158
 title = "My Site"
 theme = "gemma"
-enableGitInfo = true
+enableGitInfo = true      # real "Updated" dates (with CI fetch-depth: 0)
 
 [params]
   themeToggle = true
@@ -167,3 +200,21 @@ enableGitInfo = true
 
 …and `[taxonomies] categories = 'categories'` if you want live category
 links in the home strip.
+
+## Migrating from older Hugo / other themes
+
+Two Goldmark traps that silently eat content when moving a site to
+Hugo ≥ 0.158 (or a config written before them):
+
+```toml
+# Raw HTML in markdown posts is DROPPED unless this is set:
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+```
+
+TOML gotcha: keys placed after a `[table]` header belong to that table —
+root keys (`title`, `theme`, …) must come **before** any table block, and
+new tables belong at the end of the file. A mis-placed `[markup]` makes
+Hugo "find no layout file" for every kind (the theme appears missing).

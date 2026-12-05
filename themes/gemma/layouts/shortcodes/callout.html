@@ -1,0 +1,17 @@
+{{- /* Callout box: {{< callout warn >}}body{{< /callout >}}
+       Types: info (cyan) · tip (yellow) · warn (pink) · danger (red) · note (muted)
+       Optional custom title: {{< callout warn "Careful here" >}} */}}
+{{- $type := .Get 0 | default "info" }}
+{{- $icons := dict "info" "◈" "note" "◈" "tip" "✦" "warn" "⚠" "danger" "✕" }}
+{{- $labels := dict "info" "INFO" "note" "NOTE" "tip" "PRO TIP" "warn" "WARNING" "danger" "CRITICAL" }}
+{{- $icon := index $icons $type | default "◈" }}
+{{- $title := .Get 1 | default (index $labels $type | default (upper $type)) }}
+<div class="callout callout-{{ $type }}">
+  <div class="callout-head">
+    <span class="callout-icon" aria-hidden="true">{{ $icon }}</span>
+    <span class="callout-label">{{ $title }}</span>
+  </div>
+  <div class="callout-body">
+    {{ .Inner | markdownify }}
+  </div>
+</div>

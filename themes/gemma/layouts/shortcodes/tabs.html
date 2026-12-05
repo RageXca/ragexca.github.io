@@ -1,0 +1,9 @@
+{{- /* Tabbed panel group (pair with the tab shortcode; buttons are built
+       by static/js/tabs.js so it degrades gracefully without JS):
+       {{< tabs >}}
+         {{< tab "Linux" >}}`apt install hugo`{{< /tab >}}
+         {{< tab "Windows" >}`winget install hugo`{{< /tab >}}
+       {{< /tabs >}} */}}
+<div class="tabs">
+{{ .Inner }}
+</div>

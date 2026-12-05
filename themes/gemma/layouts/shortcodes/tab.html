@@ -1,0 +1,4 @@
+{{- /* One panel inside a tabs group: {{< tab "Title" >}}body{{< /tab >}} */}}
+<div class="tab-panel" data-title="{{ .Get 0 }}">
+{{ .Inner | markdownify }}
+</div>

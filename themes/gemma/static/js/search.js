@@ -38,10 +38,21 @@
     }
     results.innerHTML = items.map(function (i) {
       return '<a class="search-result" href="' + esc(i.href) + '">' +
-        '<span class="search-result-title">' + esc(i.title) + '</span>' +
-        '<span class="search-result-sub">' + esc(i.section) + (i.tags && i.tags.length ? ' · ' + esc(i.tags.join(', ')) : '') + '</span>' +
+        '<span class="search-result-title">' + hl(i.title, q) + '</span>' +
+        '<span class="search-result-sub">' + hl(i.section + (i.tags && i.tags.length ? ' · ' + i.tags.join(', ') : ''), q) + '</span>' +
         '</a>';
     }).join('');
+  }
+
+  /* wrap query terms in <mark> (input is escaped first; terms escaped too) */
+  function hl(s, q) {
+    var e = esc(s);
+    if (!q) return e;
+    q.split(/\s+/).filter(function (t) { return t.length > 1; }).forEach(function (t) {
+      var re = new RegExp('(' + esc(t).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
+      e = e.replace(re, '<mark>$1</mark>');
+    });
+    return e;
   }
 
   function open() { overlay.classList.add('open'); input.focus(); }
