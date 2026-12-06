@@ -228,11 +228,12 @@ States: `up` (green, default) · `warn` (yellow) · `down` (red) ·
 
 **Auto social cards (OG images)** — pages without a cover publish a
 1200×630 neon card (`og-card.svg`) built from the title/category/glyph.
-`og:image` points at the converted `og-card.png`; the theme's CI snippet
-converts SVG → PNG with librsvg (install `librsvg2-bin`, fetch the
-Orbitron TTF, `rsvg-convert` loop — see the exampleSite-ready workflow in
-the ragexca.github.io repo). Disable with `ogCards = false`; cover
-images always win over generated cards.
+`og:image` points at the converted `og-card.png`. The SVG→PNG conversion
+needs librsvg in CI — a complete, tested GitHub Pages workflow (Hugo
+0.171.x, dart-sass, librsvg + Orbitron font, conversion loop) ships in
+`docs/ci-github-pages.yml`; drop it in at `.github/workflows/hugo.yml`.
+Disable with `ogCards = false`; cover images always win over generated
+cards.
 
 ---
 
