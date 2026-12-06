@@ -26,7 +26,7 @@ No config edits required: the theme falls back to Poison-style params
 | `search` | `false` | Client-side fuzzy search. Requires JSON output: `[outputs] home = ["HTML", "JSON"]`. Hotkey `Ctrl+K`, `esc` closes |
 | `themeToggle` | `false` | Dark/light toggle in the nav. Choice persists in `localStorage("gemma-theme")`. Light palette: `assets/css/light.css` |
 | `fonts` | `"google"` | Set `"local"` to self-host the 12 vendored latin woff2 fonts (Inter, Orbitron, Rajdhani, JetBrains Mono — ~300 KB, zero external requests) |
-| `comments` | off | `{ provider = "disqus" \| "giscus" \| "utterances", ... }` — disqus reads the root `disqusShortname`; giscus/utterances take `[params.comments.giscus] repo/repoId/category…` |
+| `comments` | off | `{ provider = "disqus" \| "giscus" \| "utterances", ... }` — disqus reads the root `disqusShortname`; giscus/utterances take `[params.comments.giscus] repo/repoId/category…` or `[params.comments.utterances] repo/issueTerm/theme` (a flat `repo` next to `provider` also works). Utterances additionally needs the [utterances app](https://github.com/apps/utterances) installed on a public repo |
 | `footer` | auto | `{ tagline, columns[], copyright, buildLabel }`. Unset, the footer auto-builds a **Navigate** column from your menus + `© year site.Title` + description tagline |
 | `readProgress` | `true` | Neon reading-progress bar (2px cyan→purple→pink) fixed to the top of posts |
 | `breadcrumbs` | `true` | `Home / Section / Page` trail on posts and wiki pages; resolves the top-level section so nested date folders don't clutter it |

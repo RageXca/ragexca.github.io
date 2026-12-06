@@ -27,41 +27,51 @@
   {{- end }}
 
 {{- else if eq $provider "giscus" }}
-  {{- with site.Params.comments.giscus }}
-  {{- if .repo }}
+  {{- $g := site.Params.comments.giscus | default dict }}
+  {{- $repo := $g.repo | default site.Params.comments.repo }}
+  {{- if $repo }}
   <div class="comments">
     <div class="widget-title">{{ site.Params.commentsTitle | default "Leave a Transmission" }}</div>
     <script src="https://giscus.app/client.js"
-      data-repo="{{ .repo }}"
-      data-repo-id="{{ .repoId }}"
-      data-category="{{ .category }}"
-      data-category-id="{{ .categoryId }}"
-      data-mapping="{{ .mapping | default "pathname" }}"
+      data-repo="{{ $repo }}"
+      data-repo-id="{{ $g.repoId }}"
+      data-category="{{ $g.category }}"
+      data-category-id="{{ $g.categoryId }}"
+      data-mapping="{{ $g.mapping | default "pathname" }}"
       data-strict="0"
       data-reactions-enabled="1"
       data-emit-metadata="0"
       data-input-position="top"
-      data-theme="{{ .theme | default "dark_dimmed" }}"
-      data-lang="{{ .lang | default "en" }}"
+      data-theme="{{ $g.theme | default "dark_dimmed" }}"
+      data-lang="{{ $g.lang | default "en" }}"
       data-loading="lazy"
       crossorigin="anonymous"
       async></script>
   </div>
-  {{- end }}
+  {{- else }}
+  <!-- gemma: comments provider "giscus" needs a repo — add
+       [params.comments.giscus] repo, repoId, category, categoryId from
+       giscus.app -->
   {{- end }}
 
 {{- else if eq $provider "utterances" }}
-  {{- with site.Params.comments.utterances }}
-  {{- if .repo }}
+  {{- /* repo may live in the nested table or flat next to provider */}}
+  {{- $u := site.Params.comments.utterances | default dict }}
+  {{- $repo := $u.repo | default site.Params.comments.repo }}
+  {{- if $repo }}
   <div class="comments">
     <div class="widget-title">{{ site.Params.commentsTitle | default "Leave a Transmission" }}</div>
     <script src="https://utteranc.es/client.js"
-      repo="{{ .repo }}"
-      issue-term="{{ .issueTerm | default "pathname" }}"
-      theme="{{ .theme | default "github-dark" }}"
+      repo="{{ $repo }}"
+      issue-term="{{ $u.issueTerm | default site.Params.comments.issueTerm | default "pathname" }}"
+      theme="{{ $u.theme | default site.Params.comments.theme | default "github-dark" }}"
       crossorigin="anonymous"
       async></script>
   </div>
+  {{- else }}
+  <!-- gemma: comments provider "utterances" needs a repo — add
+       [params.comments.utterances] repo = "owner/name" (and install
+       the utterances app on that repo) -->
   {{- end }}
-  {{- end }}
+
 {{- end }}
