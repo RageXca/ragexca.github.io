@@ -81,6 +81,13 @@ disqusShortname = "ragexca"
   # X handle for twitter:site meta on shared links
   twitter = "ragexca"
 
+  # Utterances needs a public repo + the utterances app installed on it
+  # (https://github.com/apps/utterances). Repo lives under [params.comments.utterances].
+  [params.comments.utterances]
+    repo = "RageXca/ragexca.github.io"
+    issueTerm = "pathname"
+    theme = "github-dark"
+
 [markup]
   [markup.goldmark]
     [markup.goldmark.renderer]
