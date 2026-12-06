@@ -76,7 +76,7 @@ disqusShortname = "ragexca"
 
   # Comments: "disqus" (root disqusShortname below), "giscus", "utterances", or "" (off)
   [params.comments]
-    provider = "disqus"
+    provider = "utterances"
 
   # X handle for twitter:site meta on shared links
   twitter = "ragexca"
