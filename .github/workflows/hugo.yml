@@ -62,15 +62,13 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq librsvg2-bin
           mkdir -p ~/.fonts
-          curl -fsSL -o ~/.fonts/Orbitron.ttf "https://github.com/google/fonts/raw/main/ofl/orbitron/Orbitron%5Bwght%5D.ttf"
+          curl -fsSL -o ~/.fonts/Orbitron.ttf "https://github.com/google/fonts/raw/main/ofl/orbitron/Orbitron%5Bwght%5D.ttf" || echo "font fetch failed — cards render with fallback font"
           fc-cache -f >/dev/null 2>&1 || true
       - name: Convert social cards (SVG → PNG)
         run: |
           n=0
           while IFS= read -r svg; do
             rsvg-convert -w 1200 -h 630 "$svg" -o "${svg%.svg}.png" && rm -f "$svg"
-            d=$(dirname "$svg")
-            grep -rl 'og-card\.svg' "$d" --include='*.html' | xargs -r sed -i 's/og-card\.svg/og-card.png/g'
             n=$((n+1))
           done < <(find public -name 'og-card.svg' -type f)
           echo "social cards converted: $n"
